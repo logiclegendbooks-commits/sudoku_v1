@@ -1,0 +1,1518 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My submissions: Free Player — Billionaire by Sudoku</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="875608d84e617c89===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#14244B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1F2F56',
+        'on-primary-container': '#EEF0FF',
+        'secondary': '#795900',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FEC647',
+        'on-secondary-container': '#261900',
+        'accent': '#F6BE39',
+        'on-accent': '#14244B',
+        'gold': '#795900',
+        'on-gold': '#FFFFFF',
+        'gold-container': '#FFDFA0',
+        'on-gold-container': '#261A00',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFCA',
+        'on-success-container': '#00210A',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'background': '#FCF9F3',
+        'on-background': '#081940',
+        'surface': '#FCF9F3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F6F3ED',
+        'surface-container': '#F0EEE8',
+        'surface-container-high': '#EBE8E2',
+        'on-surface': '#081940',
+        'on-surface-variant': '#37456E',
+        'outline': '#5F5E5A',
+        'outline-variant': '#D5D1C8',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-lg': '64px',
+        'tap-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Shared Logged-In Top Navigation -->
+  <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl h-20 flex items-center justify-between gap-gutter-sm md:gap-gutter-lg">
+      <a href="../free-player-dashboard-desktop/FreePlayerDashboardDesktop.html" class="flex items-center gap-gutter-sm min-h-tap-target rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="w-10 h-10 rounded-sm bg-primary text-accent flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">grid_on</span>
+        </span>
+        <span class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">Billionaire <span class="font-body font-normal text-on-surface-variant">by Sudoku</span></span>
+      </a>
+
+      <nav aria-label="Main navigation" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="../free-player-dashboard-desktop/FreePlayerDashboardDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-sm font-body text-body-md text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="body-md">Dashboard</a>
+        <a href="#" aria-current="page" class="inline-flex items-center min-h-tap-target px-gutter-sm font-label text-label-lg text-primary border-b-2 border-primary" data-design-text-token="label-lg">Puzzles</a>
+        <a href="../settings-free-desktop/SettingsFreeDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-sm font-body text-body-md text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="body-md">Settings</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <div class="inline-flex items-center gap-gutter-sm min-h-tap-target px-gutter-sm py-1 rounded-full bg-surface-container-low border border-outline-variant">
+          <span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md font-bold shrink-0" aria-hidden="true">R</span>
+          <span class="font-label text-label-lg text-on-surface pr-gutter-xs" data-design-text-token="label-lg">Rahul</span>
+        </div>
+        <a href="../landing-desktop-v5-countdown/LandingDesktopV5Countdown.html" class="inline-flex items-center min-h-tap-target px-gutter-xs font-body text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline transition-colors duration-state-change" data-design-text-token="body-md">Log out</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-6xl mx-auto px-gutter-xl py-section-lg flex flex-col gap-gutter-lg">
+
+    <!-- Page Top Heading -->
+    <section class="flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex flex-col gap-1">
+        <h1 class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">My submissions</h1>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">All 100 puzzles in one place.</p>
+      </div>
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md font-bold">
+          <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">person</span>
+          <span>Free player</span>
+        </span>
+    </section>
+
+    <!-- Summary Row -->
+    <section aria-label="Submission summary" class="grid grid-cols-3 gap-gutter-md">
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-md px-gutter-lg py-gutter-md flex items-center justify-between">
+        <div class="flex flex-col">
+          <span class="font-label text-label-md text-on-surface-variant">Submitted</span>
+          <span class="font-headline text-headline-sm text-success">Submitted: 42 of 100</span>
+        </div>
+        <span class="w-10 h-10 rounded-full bg-success-container text-success flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+        </span>
+      </div>
+
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-md px-gutter-lg py-gutter-md flex items-center justify-between">
+        <div class="flex flex-col">
+          <span class="font-label text-label-md text-on-surface-variant">In progress</span>
+          <span class="font-headline text-headline-sm text-primary">In progress: 3</span>
+        </div>
+        <span class="w-10 h-10 rounded-full bg-gold-container text-gold flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+        </span>
+      </div>
+
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-md px-gutter-lg py-gutter-md flex items-center justify-between">
+        <div class="flex flex-col">
+          <span class="font-label text-label-md text-on-surface-variant">Not started</span>
+          <span class="font-headline text-headline-sm text-on-surface-variant">Not started: 55</span>
+        </div>
+        <span class="w-10 h-10 rounded-full bg-surface-container-low text-on-surface-variant flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">radio_button_unchecked</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- Free Player Upgrade Card -->
+    <section class="bg-surface-container-lowest border-2 border-accent rounded-md px-gutter-xl py-gutter-lg shadow-[0_8px_30px_rgba(246,190,57,0.14)] flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <span class="w-11 h-11 rounded-full bg-gold-container text-gold flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+        </span>
+        <p class="font-body text-body-lg text-on-surface font-bold">
+          Own the book? Upload your proof to also play for $1,000 on every puzzle.
+        </p>
+      </div>
+      <a href="../upload-proof-desktop/UploadProofDesktop.html" class="inline-flex items-center justify-center gap-gutter-xs min-h-tap-target px-gutter-lg py-3 rounded-sm bg-accent text-on-accent font-label text-label-lg hover:bg-secondary-container transition-colors whitespace-nowrap">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+        <span>Upload proof</span>
+      </a>
+    </section>
+
+    <!-- Search & Filter Bar -->
+    <section aria-label="Search and filter puzzles" class="flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="relative w-64">
+        <label for="puzzle-search" class="sr-only">Go to puzzle number</label>
+        <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+        <input id="puzzle-search" type="number" min="1" max="100" placeholder="Go to puzzle number" class="w-full min-h-tap-target pl-10 pr-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20">
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filter by status">
+        <button type="button" data-filter="all" class="filter-chip min-h-tap-target px-gutter-md rounded-full bg-primary text-on-primary font-label text-label-md font-bold transition-colors">All</button>
+        <button type="button" data-filter="not-started" class="filter-chip min-h-tap-target px-gutter-md rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-md hover:border-primary hover:text-primary transition-colors">Not started</button>
+        <button type="button" data-filter="in-progress" class="filter-chip min-h-tap-target px-gutter-md rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-md hover:border-primary hover:text-primary transition-colors">In progress</button>
+        <button type="button" data-filter="submitted" class="filter-chip min-h-tap-target px-gutter-md rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-md hover:border-primary hover:text-primary transition-colors">Submitted</button>
+      </div>
+    </section>
+
+    <!-- All 100 Puzzles Table (Sticky Header) -->
+    <section class="bg-surface-container-lowest border border-outline-variant rounded-md">
+      <table class="w-full border-collapse text-left">
+        <thead>
+          <tr>
+            <th scope="col" class="sticky top-20 z-20 bg-surface-container-low px-gutter-lg py-3.5 text-left font-label text-label-md font-bold text-primary border-b border-outline-variant">Puzzle number</th>
+            <th scope="col" class="sticky top-20 z-20 bg-surface-container-low px-gutter-lg py-3.5 text-left font-label text-label-md font-bold text-primary border-b border-outline-variant">Status</th>
+            <th scope="col" class="sticky top-20 z-20 bg-surface-container-low px-gutter-lg py-3.5 text-left font-label text-label-md font-bold text-primary border-b border-outline-variant">Solving time</th>
+            <th scope="col" class="sticky top-20 z-20 bg-surface-container-low px-gutter-lg py-3.5 text-right font-label text-label-md font-bold text-primary border-b border-outline-variant">Action</th>
+          </tr>
+        </thead>
+        <tbody id="submissions-tbody">
+            <tr data-puzzle-row="1" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 001</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">14:22</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="2" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 002</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">18:42</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="3" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 003</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">11:08</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="4" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 004</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">21:15</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="5" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 005</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">16:34</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="6" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 006</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">19:03</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="7" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 007</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">13:47</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="8" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 008</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">24:11</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="9" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 009</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">15:29</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="10" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 010</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">17:55</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="11" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 011</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">12:40</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="12" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 012</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">20:18</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="13" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 013</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">22:09</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="14" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 014</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">16:12</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="15" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 015</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">19:44</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="16" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 016</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">14:51</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="17" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 017</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">23:05</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="18" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 018</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">15:38</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="19" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 019</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">18:19</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="20" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 020</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">17:04</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="21" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 021</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">13:16</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="22" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 022</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">25:30</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="23" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 023</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">16:48</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="24" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 024</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">19:22</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="25" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 025</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">14:09</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="26" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 026</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">20:41</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="27" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 027</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">15:53</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="28" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 028</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">18:07</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="29" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 029</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">21:33</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="30" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 030</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">17:28</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="31" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 031</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">16:05</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="32" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 032</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">19:14</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="33" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 033</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">22:46</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="34" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 034</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">15:11</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="35" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 035</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">18:36</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="36" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 036</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">20:02</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="37" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 037</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">14:39</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="38" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 038</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">17:47</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="39" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 039</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">21:58</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="40" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 040</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">16:21</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="41" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 041</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">18:54</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="42" data-status="submitted" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 042</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-success font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">15:42</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md font-bold hover:bg-surface-container-low transition-colors">View</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="43" data-status="in-progress" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 043</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gold-container text-on-gold-container font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>In progress</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">06:18</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-accent text-on-accent font-label text-label-md font-bold hover:bg-secondary-container transition-colors">Continue</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="44" data-status="in-progress" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 044</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gold-container text-on-gold-container font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>In progress</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">11:04</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-accent text-on-accent font-label text-label-md font-bold hover:bg-secondary-container transition-colors">Continue</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="45" data-status="in-progress" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 045</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gold-container text-on-gold-container font-label text-label-md font-bold"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>In progress</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">03:51</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-accent text-on-accent font-label text-label-md font-bold hover:bg-secondary-container transition-colors">Continue</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="46" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 046</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="47" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 047</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="48" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 048</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="49" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 049</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="50" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 050</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="51" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 051</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="52" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 052</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="53" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 053</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="54" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 054</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="55" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 055</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="56" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 056</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="57" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 057</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="58" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 058</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="59" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 059</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="60" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 060</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="61" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 061</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="62" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 062</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="63" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 063</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="64" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 064</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="65" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 065</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="66" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 066</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="67" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 067</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="68" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 068</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="69" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 069</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="70" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 070</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="71" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 071</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="72" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 072</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="73" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 073</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="74" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 074</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="75" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 075</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="76" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 076</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="77" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 077</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="78" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 078</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="79" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 079</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="80" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 080</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="81" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 081</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="82" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 082</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="83" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 083</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="84" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 084</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="85" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 085</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="86" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 086</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="87" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 087</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="88" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 088</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="89" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 089</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="90" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 090</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="91" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 091</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="92" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 092</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="93" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 093</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="94" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 094</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="95" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 095</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="96" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 096</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="97" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 097</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="98" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 098</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="99" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 099</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+            <tr data-puzzle-row="100" data-status="not-started" class="border-b border-outline-variant/70 hover:bg-surface-container-low/60 transition-colors">
+              <td class="px-gutter-lg py-3">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center gap-2 font-mono text-mono-md font-bold text-primary hover:underline underline-offset-4">
+                  <span>Puzzle 100</span>
+                </a>
+              </td>
+              <td class="px-gutter-lg py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Not started</span></td>
+              <td class="px-gutter-lg py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">—</td>
+              <td class="px-gutter-lg py-3 text-right">
+                <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md font-bold hover:bg-primary-container transition-colors">Start</a>
+              </td>
+            </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="bg-surface-container-lowest border-t border-outline-variant mt-auto">
+    <div class="max-w-6xl mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded-sm bg-primary text-accent flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">grid_on</span>
+          </span>
+          <span class="font-headline text-title-md text-primary" data-design-text-token="title-md">Billionaire <span class="font-body font-normal text-on-surface-variant">by Sudoku</span></span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-xl">
+          <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-gutter-lg">
+            <a href="../official-rules-signed-in-desktop/OfficialRulesSignedInDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-xs font-body text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline" data-design-text-token="body-md">Rules</a>
+            <a href="../terms-of-use-signed-in-desktop/TermsOfUseSignedInDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-xs font-body text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline" data-design-text-token="body-md">Terms</a>
+            <a href="../privacy-notice-signed-in-desktop/PrivacyNoticeSignedInDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-xs font-body text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline" data-design-text-token="body-md">Privacy</a>
+            <a href="../faq-signed-in-desktop/FaqSignedInDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-xs font-body text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline" data-design-text-token="body-md">FAQ</a>
+          </nav>
+
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-variant whitespace-nowrap">Connect with us</span>
+            <div class="flex items-center gap-2">
+              <a href="mailto:support@winbysudoku.com" aria-label="Email support@winbysudoku.com" class="w-10 h-10 rounded-full border border-outline-variant text-primary inline-flex items-center justify-center hover:bg-accent hover:border-accent hover:text-on-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+              </a>
+              <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Billionaire by Sudoku on LinkedIn" class="w-10 h-10 rounded-full border border-outline-variant text-primary inline-flex items-center justify-center hover:bg-accent hover:border-accent hover:text-on-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              </a>
+              <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Billionaire by Sudoku on Facebook" class="w-10 h-10 rounded-full border border-outline-variant text-primary inline-flex items-center justify-center hover:bg-accent hover:border-accent hover:text-on-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+              </a>
+              <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Billionaire by Sudoku on Instagram" class="w-10 h-10 rounded-full border border-outline-variant text-primary inline-flex items-center justify-center hover:bg-accent hover:border-accent hover:text-on-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+              </a>
+              <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="Billionaire by Sudoku on YouTube" class="w-10 h-10 rounded-full border border-outline-variant text-primary inline-flex items-center justify-center hover:bg-accent hover:border-accent hover:text-on-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3v6z"></path></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="font-body text-body-md text-outline" data-design-text-token="body-md">
+        winbysudoku.com • Grand prize: one billion US dollars ($1,000,000,000). Official rules apply.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById('puzzle-search');
+    const filterChips = document.querySelectorAll('.filter-chip');
+    const rows = document.querySelectorAll('[data-puzzle-row]');
+    let currentFilter = 'all';
+
+    function applyFilters() {
+      const query = searchInput ? searchInput.value.trim() : '';
+      rows.forEach((row) => {
+        const num = row.getAttribute('data-puzzle-row');
+        const status = row.getAttribute('data-status');
+        const matchesFilter = currentFilter === 'all' || status === currentFilter;
+        const matchesSearch = !query || num === query || num.padStart(3, '0').includes(query);
+        row.classList.toggle('hidden', !(matchesFilter && matchesSearch));
+      });
+    }
+
+    filterChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        currentFilter = chip.getAttribute('data-filter');
+        filterChips.forEach((c) => {
+          const active = c === chip;
+          c.className = active
+            ? 'filter-chip min-h-tap-target px-gutter-md rounded-full bg-primary text-on-primary font-label text-label-md font-bold transition-colors'
+            : 'filter-chip min-h-tap-target px-gutter-md rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-md hover:border-primary hover:text-primary transition-colors';
+        });
+        applyFilters();
+      });
+    });
+
+    searchInput?.addEventListener('input', applyFilters);
+  </script>
+
+
+</body></html>

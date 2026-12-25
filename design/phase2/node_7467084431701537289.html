@@ -1,0 +1,639 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puzzle 13 of 100 — Free Player — Billionaire by Sudoku</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="875608d84e617c89===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#14244B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1F2F56',
+        'on-primary-container': '#EEF0FF',
+        'secondary': '#795900',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FEC647',
+        'on-secondary-container': '#261900',
+        'accent': '#F6BE39',
+        'on-accent': '#14244B',
+        'gold': '#795900',
+        'on-gold': '#FFFFFF',
+        'gold-container': '#FFDFA0',
+        'on-gold-container': '#261A00',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFCA',
+        'on-success-container': '#00210A',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'background': '#FCF9F3',
+        'on-background': '#081940',
+        'surface': '#FCF9F3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F6F3ED',
+        'surface-container': '#F0EEE8',
+        'surface-container-high': '#EBE8E2',
+        'on-surface': '#081940',
+        'on-surface-variant': '#37456E',
+        'outline': '#5F5E5A',
+        'outline-variant': '#D5D1C8',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-lg': '64px',
+        'tap-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&amp;family=PT+Sans:wght@400;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes goldGlowPulse {
+      0%, 100% { box-shadow: 0 0 12px rgba(246, 190, 57, 0.22), 0 8px 22px rgba(0, 0, 0, 0.28); }
+      50% { box-shadow: 0 0 24px rgba(246, 190, 57, 0.48), 0 8px 22px rgba(0, 0, 0, 0.34); }
+    }
+    .countdown-glow-pulse { animation: goldGlowPulse 2s ease-in-out infinite; }
+    @keyframes secTickFlip {
+      0% { transform: translateY(-4px); }
+      100% { transform: translateY(0); }
+    }
+    .sec-tick-animate { animation: secTickFlip 240ms ease-out; }
+    @keyframes secTileFlash {
+      0% { box-shadow: 0 0 12px rgba(246, 190, 57, 0.85); }
+      100% { box-shadow: none; }
+    }
+    .sec-tile-flash { animation: secTileFlash 300ms ease-out; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Shared Logged-In Top Navigation -->
+  <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl h-20 flex items-center justify-between gap-gutter-sm md:gap-gutter-lg">
+      <a href="../free-player-dashboard-desktop/FreePlayerDashboardDesktop.html" class="flex items-center gap-gutter-sm min-h-tap-target rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="w-10 h-10 rounded-sm bg-primary text-accent flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">grid_on</span>
+        </span>
+        <span class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">Billionaire <span class="font-body font-normal text-on-surface-variant">by Sudoku</span></span>
+      </a>
+
+      <nav aria-label="Main navigation" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="../free-player-dashboard-desktop/FreePlayerDashboardDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-sm font-body text-body-md text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="body-md">Dashboard</a>
+        <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" aria-current="page" class="inline-flex items-center min-h-tap-target px-gutter-sm font-label text-label-lg text-primary border-b-2 border-primary" data-design-text-token="label-lg">Puzzles</a>
+        <a href="../settings-free-desktop/SettingsFreeDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-sm font-body text-body-md text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="body-md">Settings</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <div class="inline-flex items-center gap-gutter-sm min-h-tap-target px-gutter-sm py-1 rounded-full bg-surface-container-low border border-outline-variant">
+          <span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md font-bold shrink-0" aria-hidden="true">R</span>
+          <span class="font-label text-label-lg text-on-surface pr-gutter-xs" data-design-text-token="label-lg">Rahul</span>
+        </div>
+        <a href="../landing-desktop-v5-countdown/LandingDesktopV5Countdown.html" class="inline-flex items-center min-h-tap-target px-gutter-xs font-body text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline transition-colors duration-state-change" data-design-text-token="body-md">Log out</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="puzzle" class="flex-1 w-full max-w-6xl mx-auto px-gutter-xl py-section-sm flex flex-col gap-gutter-lg">
+
+    <!-- Top Back Link & Puzzle Navigation -->
+    <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+      <a href="../free-player-dashboard-desktop/FreePlayerDashboardDesktop.html" class="inline-flex items-center gap-gutter-xs min-h-tap-target font-label text-label-lg text-primary hover:underline underline-offset-4">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg">Back to dashboard</span>
+      </a>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="#puzzle-12" class="inline-flex items-center gap-gutter-xs min-h-tap-target px-gutter-md py-2 rounded-md bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+          <span data-design-text-token="label-md">Previous</span>
+        </a>
+        <a href="#puzzle-14" class="inline-flex items-center gap-gutter-xs min-h-tap-target px-gutter-md py-2 rounded-md bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface hover:bg-surface-container-low">
+          <span data-design-text-token="label-md">Next</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Title, Progress, Prize Reminder & Free Player Chip -->
+    <section class="flex flex-col gap-gutter-sm">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Puzzle 13 of 100</h1>
+            <span id="solve-timer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-surface-container-low border border-outline-variant font-mono text-mono-md text-primary tabular-nums">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">timer</span>
+              <span>Time: <span id="solve-timer-val">12:34</span></span>
+            </span>
+          </div>
+          <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">Open for the $1 BILLION grand prize.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md font-bold">
+            <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">person</span>
+            <span data-design-text-token="label-md">Free player</span>
+          </span>
+          <a href="#settings" class="font-label text-label-md text-primary underline underline-offset-4 hover:text-primary-container" data-design-text-token="label-md">
+            Own the book? Go to Settings
+          </a>
+        </div>
+      </div>
+
+      <!-- Small progress line -->
+      <div class="flex items-center gap-gutter-md max-w-md">
+        <div class="flex-1 h-2 rounded-full bg-surface-container overflow-hidden" role="progressbar" aria-valuenow="12" aria-valuemin="0" aria-valuemax="100">
+          <div class="h-full bg-accent rounded-full" style="width: 12%;"></div>
+        </div>
+        <span class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">12 / 100 submitted</span>
+      </div>
+    </section>
+
+    <!-- Main Puzzle Card: 9x9 Grid + Number Pad + Actions -->
+    <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <!-- Left: 9x9 Sudoku Grid -->
+      <div class="lg:col-span-7 flex flex-col gap-gutter-md items-center">
+        <!-- Rule Check Message -->
+        <div id="rule-check-banner" role="alert" class="w-full max-w-[486px] flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-error-container border border-error text-on-error-container">
+          <span class="material-symbols-outlined text-error text-title-md shrink-0" aria-hidden="true">error</span>
+          <span id="rule-check-text" class="font-label text-label-md font-bold" data-design-text-token="label-md">Row 3 has two 5s</span>
+        </div>
+
+        <div id="sudoku-grid" class="w-full max-w-[486px] grid grid-cols-9 border-2 border-primary rounded-sm overflow-hidden bg-surface-container-lowest font-mono text-title-lg tabular-nums select-none" aria-label="Puzzle 13 nine by nine Sudoku grid"></div>
+
+        <div class="w-full max-w-[486px] flex flex-wrap items-center justify-between gap-gutter-sm text-outline font-body text-body-md">
+          <span data-design-text-token="body-md">Bold navy digits are locked. Tap any empty cell to type.</span>
+        </div>
+      </div>
+
+      <!-- Right: Number Pad & Actions -->
+      <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Number pad</h2>
+          <div id="number-pad" class="grid grid-cols-5 gap-gutter-sm">
+            <button type="button" data-num="1" class="min-h-tap-target rounded-md bg-surface-container-low border border-outline-variant font-mono text-title-md text-primary hover:bg-surface-container hover:border-primary transition-colors">1</button>
+            <button type="button" data-num="2" class="min-h-tap-target rounded-md bg-surface-container-low border border-outline-variant font-mono text-title-md text-primary hover:bg-surface-container hover:border-primary transition-colors">2</button>
+            <button type="button" data-num="3" class="min-h-tap-target rounded-md bg-surface-container-low border border-outline-variant font-mono text-title-md text-primary hover:bg-surface-container hover:border-primary transition-colors">3</button>
+            <button type="button" data-num="4" class="min-h-tap-target rounded-md bg-surface-container-low border border-outline-variant font-mono text-title-md text-primary hover:bg-surface-container hover:border-primary transition-colors">4</button>
+            <button type="button" data-num="5" class="min-h-tap-target rounded-md bg-surface-container-low border border-outline-variant font-mono text-title-md text-primary hover:bg-surface-container hover:border-primary transition-colors">5</button>
+            <button type="button" data-num="6" class="min-h-tap-target rounded-md bg-surface-container-low border border-outline-variant font-mono text-title-md text-primary hover:bg-surface-container hover:border-primary transition-colors">6</button>
+            <button type="button" data-num="7" class="min-h-tap-target rounded-md bg-surface-container-low border border-outline-variant font-mono text-title-md text-primary hover:bg-surface-container hover:border-primary transition-colors">7</button>
+            <button type="button" data-num="8" class="min-h-tap-target rounded-md bg-surface-container-low border border-outline-variant font-mono text-title-md text-primary hover:bg-surface-container hover:border-primary transition-colors">8</button>
+            <button type="button" data-num="9" class="min-h-tap-target rounded-md bg-surface-container-low border border-outline-variant font-mono text-title-md text-primary hover:bg-surface-container hover:border-primary transition-colors">9</button>
+            <button type="button" data-num="0" aria-label="Erase cell" class="min-h-tap-target rounded-md bg-surface-container border border-outline-variant font-label text-label-md font-bold text-on-surface-variant hover:bg-surface-container-high inline-flex items-center justify-center gap-1">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">backspace</span>
+              <span>Erase</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button id="clear-btn" type="button" class="min-h-tap-target px-gutter-md py-3 rounded-md bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low transition-colors">
+              Clear
+            </button>
+            <button id="save-btn" type="button" class="min-h-tap-target px-gutter-md py-3 rounded-md bg-surface-container-lowest text-primary border-2 border-primary font-label text-label-lg hover:bg-surface-container-low transition-colors">
+              Save progress
+            </button>
+          </div>
+
+          <a href="../puzzle-free-submitted-desktop/PuzzleFreeSubmittedDesktop.html" data-component-id="button-accent" data-component-type="button" data-component-variant="accent" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-tap-target px-gutter-xl py-3 rounded-md bg-accent text-on-accent font-label text-label-lg hover:bg-secondary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Submit puzzle</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+          </a>
+
+          <p id="saved-status" class="flex items-center gap-gutter-xs font-body text-body-md text-success" data-design-text-token="body-md">
+            <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">cloud_done</span>
+            <span>Progress saved a moment ago</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="bg-surface-container-lowest border-t border-outline-variant mt-auto">
+    <div class="max-w-6xl mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded-sm bg-primary text-accent flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">grid_on</span>
+          </span>
+          <span class="font-headline text-title-md text-primary" data-design-text-token="title-md">Billionaire <span class="font-body font-normal text-on-surface-variant">by Sudoku</span></span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-xl">
+          <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-gutter-lg">
+            <a href="../official-rules-signed-in-desktop/OfficialRulesSignedInDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-xs font-body text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline" data-design-text-token="body-md">Rules</a>
+            <a href="../terms-of-use-signed-in-desktop/TermsOfUseSignedInDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-xs font-body text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline" data-design-text-token="body-md">Terms</a>
+            <a href="../privacy-notice-signed-in-desktop/PrivacyNoticeSignedInDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-xs font-body text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline" data-design-text-token="body-md">Privacy</a>
+            <a href="../faq-signed-in-desktop/FaqSignedInDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-xs font-body text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline" data-design-text-token="body-md">FAQ</a>
+          </nav>
+
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-variant whitespace-nowrap">Connect with us</span>
+            <div class="flex items-center gap-2">
+              <a href="mailto:support@winbysudoku.com" aria-label="Email support@winbysudoku.com" class="w-10 h-10 rounded-full border border-outline-variant text-primary inline-flex items-center justify-center hover:bg-accent hover:border-accent hover:text-on-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+              </a>
+              <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Billionaire by Sudoku on LinkedIn" class="w-10 h-10 rounded-full border border-outline-variant text-primary inline-flex items-center justify-center hover:bg-accent hover:border-accent hover:text-on-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              </a>
+              <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Billionaire by Sudoku on Facebook" class="w-10 h-10 rounded-full border border-outline-variant text-primary inline-flex items-center justify-center hover:bg-accent hover:border-accent hover:text-on-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+              </a>
+              <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Billionaire by Sudoku on Instagram" class="w-10 h-10 rounded-full border border-outline-variant text-primary inline-flex items-center justify-center hover:bg-accent hover:border-accent hover:text-on-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+              </a>
+              <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="Billionaire by Sudoku on YouTube" class="w-10 h-10 rounded-full border border-outline-variant text-primary inline-flex items-center justify-center hover:bg-accent hover:border-accent hover:text-on-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3v6z"></path></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="font-body text-body-md text-outline" data-design-text-token="body-md">
+        winbysudoku.com • Grand prize: one billion US dollars ($1,000,000,000). Official rules apply.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Centered Free Player Countdown Widget (Draggable, No Minimize, No Close) -->
+  <div id="countdown-widget" role="region" aria-label="Submission countdown" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-40 bg-primary text-on-primary border border-accent rounded-md countdown-glow-pulse px-5 py-4 flex flex-col items-center gap-2.5 cursor-grab active:cursor-grabbing select-none touch-none w-[520px] max-w-[calc(100vw-32px)]">
+    <div class="flex items-center gap-1.5 w-full justify-center">
+      <span class="material-symbols-outlined text-accent/80 text-title-md shrink-0" aria-hidden="true" title="Drag to move">drag_indicator</span>
+      <span class="material-symbols-outlined text-accent text-title-md shrink-0" aria-hidden="true">grid_on</span>
+      <p class="font-headline text-title-md font-bold text-on-primary">
+        Play for <span class="text-accent">$1,000</span> on every puzzle
+      </p>
+    </div>
+
+    <p class="w-full rounded-sm bg-accent/15 border border-accent/40 px-3 py-1.5 font-body text-[12px] font-bold text-accent text-center leading-snug">
+      Matching one puzzle is far easier than matching all 100.
+    </p>
+
+    <p class="font-label text-[11px] font-bold uppercase tracking-wider text-on-primary-container text-center">
+      Contest closes in
+    </p>
+
+    <div class="flex items-center justify-center gap-2 shrink-0">
+      <div class="flex flex-col items-center">
+        <span data-cd-days class="bg-accent text-on-accent font-mono text-body-md font-bold px-2.5 py-1.5 rounded-sm leading-none tabular-nums min-w-10 text-center">145</span>
+        <span class="font-label text-[9px] text-on-primary-container mt-1 leading-none">Days</span>
+      </div>
+      <span class="font-mono text-body-md font-bold text-accent -mt-2.5">:</span>
+      <div class="flex flex-col items-center">
+        <span data-cd-hours class="bg-accent text-on-accent font-mono text-body-md font-bold px-2.5 py-1.5 rounded-sm leading-none tabular-nums min-w-9 text-center">06</span>
+        <span class="font-label text-[9px] text-on-primary-container mt-1 leading-none">Hours</span>
+      </div>
+      <span class="font-mono text-body-md font-bold text-accent -mt-2.5">:</span>
+      <div class="flex flex-col items-center">
+        <span data-cd-mins class="bg-accent text-on-accent font-mono text-body-md font-bold px-2.5 py-1.5 rounded-sm leading-none tabular-nums min-w-9 text-center">12</span>
+        <span class="font-label text-[9px] text-on-primary-container mt-1 leading-none">Mins</span>
+      </div>
+      <span class="font-mono text-body-md font-bold text-accent -mt-2.5">:</span>
+      <div id="floating-sec-box" class="flex flex-col items-center rounded-sm">
+        <span id="floating-sec-digit" data-cd-secs class="bg-accent text-on-accent font-mono text-body-md font-bold px-2.5 py-1.5 rounded-sm leading-none tabular-nums min-w-9 text-center">30</span>
+        <span class="font-label text-[9px] text-on-primary-container mt-1 leading-none">Secs</span>
+      </div>
+    </div>
+
+    <a href="https://www.amazon.in" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-5 py-2 rounded-sm bg-accent text-on-accent font-label text-label-lg whitespace-nowrap hover:bg-secondary-container transition-colors">
+      Get the book
+    </a>
+
+    <p class="font-body text-[11px] text-on-primary-container/80 text-center">
+      Closes on 30 September 2026, 11:59 PM India time
+    </p>
+  </div>
+
+  <script>
+    const fixedGrid = [
+      [5,3,0, 0,7,0, 0,0,0],
+      [6,0,0, 1,9,5, 0,0,0],
+      [0,9,8, 0,0,0, 0,6,0],
+      [8,0,0, 0,6,0, 0,0,3],
+      [4,0,0, 8,0,3, 0,0,1],
+      [7,0,0, 0,2,0, 0,0,6],
+      [0,6,0, 0,0,0, 2,8,0],
+      [0,0,0, 4,1,9, 0,0,5],
+      [0,0,0, 0,8,0, 0,7,9],
+    ];
+    // All nine 5s placed correctly (so 5 disappears from number pad); duplicate 4 in Row 1 shows rule error; 9s placed for highlight demo
+    const userGrid = [
+      [0,0,4, 0,0,4, 0,0,0],
+      [0,7,2, 0,0,0, 0,0,0],
+      [0,0,0, 0,0,0, 5,0,0],
+      [0,5,0, 0,0,0, 0,0,0],
+      [0,0,0, 0,5,0, 0,9,0],
+      [0,0,0, 0,0,0, 0,5,0],
+      [9,0,0, 5,0,0, 0,0,0],
+      [0,0,0, 0,0,0, 0,0,0],
+      [0,0,5, 0,0,0, 0,0,0],
+    ];
+    let selected = { r: 4, c: 7 };
+
+    // Solving timer (starts on first digit typed, stops at Submit)
+    let solveSeconds = 12 * 60 + 34;
+    let solveTimerId = null;
+    function renderSolveTimer() {
+      const el = document.getElementById('solve-timer-val');
+      if (!el) return;
+      const m = String(Math.floor(solveSeconds / 60)).padStart(2, '0');
+      const s = String(solveSeconds % 60).padStart(2, '0');
+      el.textContent = m + ':' + s;
+    }
+    function startSolveTimer() {
+      if (solveTimerId !== null) return;
+      solveTimerId = setInterval(() => {
+        solveSeconds += 1;
+        renderSolveTimer();
+      }, 1000);
+    }
+
+    function getConflicts() {
+      const bad = new Set();
+      let msg = '';
+      for (let r = 0; r < 9; r++) {
+        const seen = {};
+        for (let c = 0; c < 9; c++) {
+          const v = fixedGrid[r][c] || userGrid[r][c];
+          if (!v) continue;
+          if (seen[v] !== undefined) {
+            bad.add(r + ',' + c);
+            bad.add(r + ',' + seen[v]);
+            if (!msg) msg = 'Row ' + (r + 1) + ' has two ' + v + 's';
+          } else {
+            seen[v] = c;
+          }
+        }
+      }
+      for (let c = 0; c < 9; c++) {
+        const seen = {};
+        for (let r = 0; r < 9; r++) {
+          const v = fixedGrid[r][c] || userGrid[r][c];
+          if (!v) continue;
+          if (seen[v] !== undefined) {
+            bad.add(r + ',' + c);
+            bad.add(seen[v] + ',' + c);
+            if (!msg) msg = 'Column ' + (c + 1) + ' has two ' + v + 's';
+          } else {
+            seen[v] = r;
+          }
+        }
+      }
+      for (let br = 0; br < 3; br++) {
+        for (let bc = 0; bc < 3; bc++) {
+          const seen = {};
+          for (let dr = 0; dr < 3; dr++) {
+            for (let dc = 0; dc < 3; dc++) {
+              const r = br * 3 + dr, c = bc * 3 + dc;
+              const v = fixedGrid[r][c] || userGrid[r][c];
+              if (!v) continue;
+              if (seen[v]) {
+                bad.add(r + ',' + c);
+                bad.add(seen[v]);
+              } else {
+                seen[v] = r + ',' + c;
+              }
+            }
+          }
+        }
+      }
+      return { bad, msg };
+    }
+
+    function updateNumberPad(bad) {
+      const counts = Array(10).fill(0);
+      const conflictedDigits = new Set();
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          const v = fixedGrid[r][c] || userGrid[r][c];
+          if (v) {
+            counts[v]++;
+            if (bad.has(r + ',' + c)) conflictedDigits.add(v);
+          }
+        }
+      }
+      document.querySelectorAll('#number-pad button[data-num]').forEach((btn) => {
+        const num = Number(btn.getAttribute('data-num'));
+        if (num >= 1 && num <= 9) {
+          if (counts[num] === 9 && !conflictedDigits.has(num)) {
+            btn.classList.add('hidden');
+          } else {
+            btn.classList.remove('hidden');
+          }
+        }
+      });
+    }
+
+    function renderGrid() {
+      const gridEl = document.getElementById('sudoku-grid');
+      const banner = document.getElementById('rule-check-banner');
+      const bannerText = document.getElementById('rule-check-text');
+      const { bad, msg } = getConflicts();
+
+      if (banner && bannerText) {
+        if (msg) {
+          banner.classList.remove('hidden');
+          bannerText.textContent = msg;
+        } else {
+          banner.classList.add('hidden');
+        }
+      }
+
+      const selectedVal = fixedGrid[selected.r][selected.c] || userGrid[selected.r][selected.c];
+      const selBoxR = Math.floor(selected.r / 3);
+      const selBoxC = Math.floor(selected.c / 3);
+
+      gridEl.innerHTML = '';
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const fVal = fixedGrid[r][c];
+          const uVal = userGrid[r][c];
+          const val = fVal || uVal;
+          const isSelected = selected.r === r && selected.c === c;
+          const isBad = bad.has(r + ',' + c);
+          const sameRowColBox = r === selected.r || c === selected.c || (Math.floor(r / 3) === selBoxR && Math.floor(c / 3) === selBoxC);
+          const sameDigit = selectedVal > 0 && val === selectedVal && !isSelected;
+
+          const rightBorder = (c === 2 || c === 5) ? 'border-r-2 border-r-primary' : (c < 8 ? 'border-r border-r-outline-variant' : '');
+          const bottomBorder = (r === 2 || r === 5) ? 'border-b-2 border-b-primary' : (r < 8 ? 'border-b border-b-outline-variant' : '');
+
+          let bgCls = 'bg-surface-container-lowest';
+          let textCls = fVal ? 'text-primary font-bold' : 'text-on-surface-variant font-normal';
+          let ringCls = '';
+
+          if (isBad) {
+            bgCls = 'bg-error-container';
+            textCls = 'text-error font-bold';
+            if (isSelected) ringCls = 'ring-2 ring-inset ring-accent';
+          } else if (isSelected) {
+            bgCls = 'bg-gold-container/75';
+            ringCls = 'ring-2 ring-inset ring-accent';
+            textCls = fVal ? 'text-primary font-bold' : 'text-primary font-semibold';
+          } else if (sameDigit) {
+            bgCls = 'bg-accent/35';
+            textCls = fVal ? 'text-primary font-bold' : 'text-primary/90 font-semibold';
+          } else if (sameRowColBox) {
+            bgCls = 'bg-primary/10';
+          }
+
+          btn.className = `aspect-square flex items-center justify-center ${rightBorder} ${bottomBorder} ${bgCls} ${textCls} ${ringCls} focus:outline-none`;
+          btn.textContent = val ? String(val) : '';
+          btn.setAttribute('aria-label', `Row ${r + 1} Column ${c + 1}${val ? ' value ' + val : ' empty'}`);
+          btn.addEventListener('click', () => {
+            selected = { r, c };
+            renderGrid();
+          });
+          gridEl.appendChild(btn);
+        }
+      }
+      updateNumberPad(bad);
+    }
+
+    document.querySelectorAll('#number-pad button[data-num]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (fixedGrid[selected.r][selected.c]) return;
+        startSolveTimer();
+        userGrid[selected.r][selected.c] = Number(btn.getAttribute('data-num'));
+        renderGrid();
+      });
+    });
+
+    document.getElementById('clear-btn')?.addEventListener('click', () => {
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) userGrid[r][c] = 0;
+      }
+      renderGrid();
+    });
+
+    document.getElementById('save-btn')?.addEventListener('click', () => {
+      const el = document.getElementById('saved-status');
+      if (el) el.querySelector('span:last-child').textContent = 'Progress saved just now';
+    });
+
+    renderGrid();
+
+    // Live countdown widget + minimize/expand + drag
+    const SUBMISSION_DEADLINE_MS = Date.now() + (((145 * 24 + 6) * 60 + 12) * 60 + 30) * 1000;
+    let lastSec = null;
+    function updateCountdown() {
+      const rem = Math.max(0, SUBMISSION_DEADLINE_MS - Date.now());
+      const total = Math.floor(rem / 1000);
+      const d = Math.floor(total / 86400);
+      const h = Math.floor((total % 86400) / 3600);
+      const m = Math.floor((total % 3600) / 60);
+      const s = String(total % 60).padStart(2, '0');
+      document.querySelectorAll('[data-cd-days]').forEach((el) => { el.textContent = String(d).padStart(2, '0'); });
+      document.querySelectorAll('[data-cd-hours]').forEach((el) => { el.textContent = String(h).padStart(2, '0'); });
+      document.querySelectorAll('[data-cd-mins]').forEach((el) => { el.textContent = String(m).padStart(2, '0'); });
+      document.querySelectorAll('[data-cd-secs]').forEach((el) => { el.textContent = s; });
+      if (lastSec !== null && lastSec !== s) {
+        const box = document.getElementById('floating-sec-box');
+        if (box) {
+          box.classList.remove('sec-tick-animate', 'sec-tile-flash');
+          void box.offsetWidth;
+          box.classList.add('sec-tick-animate', 'sec-tile-flash');
+        }
+      }
+      lastSec = s;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    function makeDraggable(el) {
+      if (!el) return;
+      let dragging = false, sx = 0, sy = 0, bl = 0, bt = 0;
+      el.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('a, button')) return;
+        dragging = true;
+        const rect = el.getBoundingClientRect();
+        el.style.transform = 'none';
+        el.style.left = rect.left + 'px';
+        el.style.top = rect.top + 'px';
+        el.style.right = 'auto';
+        el.style.bottom = 'auto';
+        sx = e.clientX; sy = e.clientY; bl = rect.left; bt = rect.top;
+        el.setPointerCapture(e.pointerId);
+      });
+      el.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const maxL = window.innerWidth - el.offsetWidth - 8;
+        const maxT = window.innerHeight - el.offsetHeight - 8;
+        el.style.left = Math.min(Math.max(8, bl + (e.clientX - sx)), Math.max(8, maxL)) + 'px';
+        el.style.top = Math.min(Math.max(8, bt + (e.clientY - sy)), Math.max(8, maxT)) + 'px';
+      });
+      const stop = () => { dragging = false; };
+      el.addEventListener('pointerup', stop);
+      el.addEventListener('pointercancel', stop);
+    }
+
+    makeDraggable(document.getElementById('countdown-widget'));
+  </script>
+
+
+</body></html>

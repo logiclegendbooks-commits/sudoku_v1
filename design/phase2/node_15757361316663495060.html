@@ -1,0 +1,397 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Player Dashboard — Billionaire by Sudoku</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="875608d84e617c89===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#14244B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1F2F56',
+        'on-primary-container': '#EEF0FF',
+        'secondary': '#795900',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FEC647',
+        'on-secondary-container': '#261900',
+        'accent': '#F6BE39',
+        'on-accent': '#14244B',
+        'gold': '#795900',
+        'on-gold': '#FFFFFF',
+        'gold-container': '#FFDFA0',
+        'on-gold-container': '#261A00',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFCA',
+        'on-success-container': '#00210A',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'background': '#FCF9F3',
+        'on-background': '#081940',
+        'surface': '#FCF9F3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F6F3ED',
+        'surface-container': '#F0EEE8',
+        'surface-container-high': '#EBE8E2',
+        'on-surface': '#081940',
+        'on-surface-variant': '#37456E',
+        'outline': '#5F5E5A',
+        'outline-variant': '#D5D1C8',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-lg': '64px',
+        'tap-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&amp;family=PT+Sans:wght@400;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Shared Logged-In Top Navigation -->
+  <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl h-20 flex items-center justify-between gap-gutter-sm md:gap-gutter-lg">
+      <a href="../free-player-dashboard-desktop/FreePlayerDashboardDesktop.html" class="flex items-center gap-gutter-sm min-h-tap-target rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="w-10 h-10 rounded-sm bg-primary text-accent flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">grid_on</span>
+        </span>
+        <span class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">Billionaire <span class="font-body font-normal text-on-surface-variant">by Sudoku</span></span>
+      </a>
+
+      <nav aria-label="Main navigation" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="../free-player-dashboard-desktop/FreePlayerDashboardDesktop.html" aria-current="page" class="inline-flex items-center min-h-tap-target px-gutter-sm font-label text-label-lg text-primary border-b-2 border-primary" data-design-text-token="label-lg">Dashboard</a>
+        <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-sm font-body text-body-md text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="body-md">Puzzles</a>
+        <a href="../settings-free-desktop/SettingsFreeDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-sm font-body text-body-md text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="body-md">Settings</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <div class="inline-flex items-center gap-gutter-sm min-h-tap-target px-gutter-sm py-1 rounded-full bg-surface-container-low border border-outline-variant">
+          <span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md font-bold shrink-0" aria-hidden="true">R</span>
+          <span class="font-label text-label-lg text-on-surface pr-gutter-xs" data-design-text-token="label-lg">Rahul</span>
+        </div>
+        <a href="../landing-desktop-v5-countdown/LandingDesktopV5Countdown.html" class="inline-flex items-center min-h-tap-target px-gutter-xs font-body text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline transition-colors duration-state-change" data-design-text-token="body-md">Log out</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="dashboard" class="flex-1 w-full max-w-6xl mx-auto px-gutter-xl py-section-lg flex flex-col gap-gutter-lg">
+
+    <!-- 1. Greeting & 2. Status badge -->
+    <section class="flex flex-col gap-gutter-xs">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+          Welcome, Rahul
+        </h1>
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md font-bold">
+          <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">person</span>
+          <span data-design-text-token="label-md">Free player</span>
+        </span>
+      </div>
+      <p class="font-body text-body-md text-outline" data-design-text-token="body-md">
+        Signed in as rahul@email.com · Country: India
+      </p>
+    </section>
+
+    <!-- 3. Buy the book card -->
+    <section data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border-2 border-accent rounded-md p-gutter-xl shadow-[0_8px_30px_rgba(246,190,57,0.16)] flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">
+        Want to win $1,000 for every puzzle you match?
+      </h2>
+      <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+        Book owners can win $1,000 for every puzzle that matches our official solution. Get the printed book and upload your proof of purchase.
+      </p>
+      <div>
+        <a href="https://www.amazon.in" target="_blank" rel="noopener noreferrer" data-component-id="button-accent" data-component-type="button" data-component-variant="accent" class="inline-flex items-center justify-center gap-gutter-sm min-h-tap-target px-gutter-xl py-3 rounded-md bg-accent text-on-accent font-label text-label-lg hover:bg-secondary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Get the book on Amazon</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. Your puzzles section (10 tiles at a time) -->
+    <section id="puzzles" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+        <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Your puzzles</h2>
+        <span class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">12%</span>
+      </div>
+
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+        <div class="flex-1 min-w-0 flex flex-col gap-gutter-sm">
+          <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">
+            You have submitted 12 of 100 puzzles.
+          </p>
+          <div class="w-full h-3 rounded-full bg-surface-container overflow-hidden" role="progressbar" aria-valuenow="12" aria-valuemin="0" aria-valuemax="100" aria-label="You have submitted 12 of 100 puzzles">
+            <div class="h-full bg-accent rounded-full" style="width: 12%;"></div>
+          </div>
+        </div>
+
+        <a href="#puzzle-13" data-component-id="button-accent" data-component-type="button" data-component-variant="accent" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm min-h-tap-target px-gutter-xl py-3 rounded-md bg-accent text-on-accent font-label text-label-lg hover:bg-secondary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Continue puzzle 13</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-outline-variant">
+        <h3 id="puzzle-range-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Puzzles 11 to 20</h3>
+        <div class="flex items-center gap-gutter-sm">
+          <button id="prev-puzzles-btn" type="button" aria-label="Previous 10 puzzles" class="w-11 h-11 rounded-full border border-outline-variant bg-surface-container-low text-on-surface hover:border-primary flex items-center justify-center transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+          </button>
+          <button id="next-puzzles-btn" type="button" aria-label="Next 10 puzzles" class="w-11 h-11 rounded-full border border-outline-variant bg-surface-container-low text-on-surface hover:border-primary flex items-center justify-center transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-lg font-body text-body-md text-on-surface-variant">
+        <div class="inline-flex items-center gap-gutter-xs">
+          <span class="w-4 h-4 rounded-sm bg-surface-container-low border border-outline-variant inline-block shrink-0" aria-hidden="true"></span>
+          <span data-design-text-token="body-md">Not started</span>
+        </div>
+        <div class="inline-flex items-center gap-gutter-xs">
+          <span class="w-4 h-4 rounded-sm bg-surface-container-lowest border-2 border-primary inline-block shrink-0" aria-hidden="true"></span>
+          <span data-design-text-token="body-md">In progress</span>
+        </div>
+        <div class="inline-flex items-center gap-gutter-xs">
+          <span class="w-4 h-4 rounded-sm bg-success-container border border-success inline-flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-[12px] text-success" style="font-variation-settings: &#39;FILL&#39; 1;">check</span>
+          </span>
+          <span data-design-text-token="body-md">Submitted</span>
+        </div>
+      </div>
+
+      <div id="puzzle-grid-desktop" class="grid grid-cols-10 gap-gutter-sm pt-gutter-xs" aria-label="Puzzles 11 to 20 grid"></div>
+
+      <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+        <div>
+          <a href="../my-submissions-free-desktop/MySubmissionsFreeDesktop.html" class="inline-flex items-center gap-gutter-xs min-h-tap-target font-label text-label-lg text-primary underline underline-offset-4 hover:text-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md" data-design-text-token="label-lg">
+            <span>See all 100 puzzles</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+        <p class="font-body text-body-md text-outline text-pretty" data-design-text-token="body-md">
+          Whether a puzzle matches the official solution is decided later, after the official solutions are published.
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. Prizes box -->
+    <section class="bg-primary text-on-primary border-2 border-accent rounded-md p-gutter-xl shadow-[0_8px_30px_rgba(246,190,57,0.25)] flex flex-col gap-gutter-md" style="background-image: url(&#34;data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; width=&#39;90&#39; height=&#39;90&#39; viewBox=&#39;0 0 90 90&#39;%3E%3Cpath d=&#39;M30 0v90M60 0v90M0 30h90M0 60h90&#39; stroke=&#39;rgba(255,255,255,0.05)&#39; stroke-width=&#39;1&#39;/%3E%3Cpath d=&#39;M90 0v90M0 90h90&#39; stroke=&#39;rgba(255,255,255,0.09)&#39; stroke-width=&#39;1.5&#39;/%3E%3C/svg%3E&#34;);">
+      <h2 class="font-headline text-headline-sm text-on-primary" data-design-text-token="headline-sm">Prizes</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+        <div class="rounded-md bg-primary-container border border-accent/40 p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span class="font-headline text-headline-sm font-bold text-accent" data-design-text-token="headline-sm">$1 BILLION grand prize</span>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md font-bold">
+              <span class="material-symbols-outlined text-body-md shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-md">Open to you</span>
+            </span>
+          </div>
+          <p class="font-body text-body-md text-on-primary" data-design-text-token="body-md">
+            Match all 100 puzzles with our official solutions to enter for the $1 BILLION grand prize.
+          </p>
+        </div>
+
+        <div class="rounded-md bg-primary-container/70 border border-outline-variant/30 p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span class="font-headline text-headline-sm font-bold text-on-primary" data-design-text-token="headline-sm">$1,000 per puzzle</span>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1 rounded-full bg-gold-container text-on-gold-container font-label text-label-md font-bold">
+              <span data-design-text-token="label-md">Book owners only</span>
+            </span>
+          </div>
+          <p class="font-body text-body-md text-on-primary-container" data-design-text-token="body-md">
+            Win $1,000 for each puzzle you match when you own the printed book and upload your proof.
+          </p>
+        </div>
+      </div>
+
+      <p class="font-body text-body-md text-on-primary-container" data-design-text-token="body-md">
+        Official rules apply. Prizes are paid only for exact matches with our official solutions and are paid to winners aged 18 or over.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="bg-surface-container-lowest border-t border-outline-variant mt-auto">
+    <div class="max-w-6xl mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded-sm bg-primary text-accent flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">grid_on</span>
+          </span>
+          <span class="font-headline text-title-md text-primary" data-design-text-token="title-md">Billionaire <span class="font-body font-normal text-on-surface-variant">by Sudoku</span></span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-xl">
+          <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-gutter-lg">
+            <a href="../official-rules-signed-in-desktop/OfficialRulesSignedInDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-xs font-body text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline" data-design-text-token="body-md">Rules</a>
+            <a href="../terms-of-use-signed-in-desktop/TermsOfUseSignedInDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-xs font-body text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline" data-design-text-token="body-md">Terms</a>
+            <a href="../privacy-notice-signed-in-desktop/PrivacyNoticeSignedInDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-xs font-body text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline" data-design-text-token="body-md">Privacy</a>
+            <a href="../faq-signed-in-desktop/FaqSignedInDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-xs font-body text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline" data-design-text-token="body-md">FAQ</a>
+          </nav>
+
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-variant whitespace-nowrap">Connect with us</span>
+            <div class="flex items-center gap-2">
+              <a href="mailto:support@winbysudoku.com" aria-label="Email support@winbysudoku.com" class="w-10 h-10 rounded-full border border-outline-variant text-primary inline-flex items-center justify-center hover:bg-accent hover:border-accent hover:text-on-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+              </a>
+              <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Billionaire by Sudoku on LinkedIn" class="w-10 h-10 rounded-full border border-outline-variant text-primary inline-flex items-center justify-center hover:bg-accent hover:border-accent hover:text-on-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              </a>
+              <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Billionaire by Sudoku on Facebook" class="w-10 h-10 rounded-full border border-outline-variant text-primary inline-flex items-center justify-center hover:bg-accent hover:border-accent hover:text-on-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+              </a>
+              <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Billionaire by Sudoku on Instagram" class="w-10 h-10 rounded-full border border-outline-variant text-primary inline-flex items-center justify-center hover:bg-accent hover:border-accent hover:text-on-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+              </a>
+              <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="Billionaire by Sudoku on YouTube" class="w-10 h-10 rounded-full border border-outline-variant text-primary inline-flex items-center justify-center hover:bg-accent hover:border-accent hover:text-on-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3v6z"></path></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="font-body text-body-md text-outline" data-design-text-token="body-md">
+        winbysudoku.com • Grand prize: one billion US dollars ($1,000,000,000). Official rules apply.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const grid = document.getElementById('puzzle-grid-desktop');
+      const heading = document.getElementById('puzzle-range-heading');
+      const prevBtn = document.getElementById('prev-puzzles-btn');
+      const nextBtn = document.getElementById('next-puzzles-btn');
+      if (!grid) return;
+
+      let pageStart = 11;
+
+      function renderPage(start) {
+        const end = start + 9;
+        if (heading) heading.textContent = 'Puzzles ' + start + ' to ' + end;
+        grid.setAttribute('aria-label', 'Puzzles ' + start + ' to ' + end + ' grid');
+        grid.innerHTML = '';
+        const frag = document.createDocumentFragment();
+
+        for (let i = start; i <= end; i++) {
+          const tile = document.createElement('a');
+          tile.href = '#puzzle-' + i;
+          let cls = 'rounded-sm p-gutter-xs flex flex-col items-center justify-center gap-gutter-xs text-center min-h-[68px] transition-colors duration-state-change ';
+
+          if (i <= 12) {
+            cls += 'bg-success-container border border-success text-on-success-container hover:bg-surface-container-lowest';
+            tile.className = cls;
+            tile.innerHTML =
+              '<div class="flex items-center justify-center gap-gutter-xs">' +
+                '<span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">' + i + '</span>' +
+                '<span class="material-symbols-outlined text-body-md text-success shrink-0" style="font-variation-settings: \'FILL\' 1;" aria-hidden="true">check_circle</span>' +
+              '</div>' +
+              '<span class="font-label text-label-md font-bold text-on-success-container leading-tight" data-design-text-token="label-md">Submitted</span>';
+          } else if (i === 13) {
+            cls += 'bg-surface-container-lowest border-2 border-primary text-primary hover:bg-surface-container-low';
+            tile.className = cls;
+            tile.innerHTML =
+              '<span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">' + i + '</span>' +
+              '<span class="font-label text-label-md font-bold text-primary leading-tight" data-design-text-token="label-md">Resume</span>';
+          } else {
+            cls += 'bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary';
+            tile.className = cls;
+            tile.innerHTML =
+              '<span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">' + i + '</span>';
+          }
+
+          frag.appendChild(tile);
+        }
+        grid.appendChild(frag);
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
+          if (pageStart > 1) {
+            pageStart -= 10;
+            renderPage(pageStart);
+          }
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          if (pageStart < 91) {
+            pageStart += 10;
+            renderPage(pageStart);
+          }
+        });
+      }
+
+      renderPage(pageStart);
+    })();
+  </script>
+
+
+</body></html>

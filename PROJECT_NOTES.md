@@ -11,17 +11,65 @@
   - `supportEmail`, `socialLinks`, `amazonLinks` by country code
 - **Legal / Widget Copy (DRAFT)**: [`src/content/legal/widget-copy.ts`](src/content/legal/widget-copy.ts) is marked `DRAFT` for legal review.
 - **Copy Rules Guard**: `npm run check:copy` ([`scripts/check-copy.mjs`](scripts/check-copy.mjs)) fails if any banned words (`guaranteed`, `you will win`, `easy money`, `chance`, `probability`) appear in `src/`.
-- **Design Source**: Fetched Stitch screen `LandingFinalV1Desktop.html` (`node_1188761377671753467`) into [`design/node_1188761377671753467.html`](design/node_1188761377671753467.html) and extracted [`design/billionaire_book_cover.jpg`](design/billionaire_book_cover.jpg) (served from `public/images/billionaire_book_cover.jpg`).
+- **Official Solutions Protection**: Official solutions live in `public.official_solutions` with RLS enabled and zero `anon`/`authenticated` policies (revoked privileges, `service_role` only). Submission exact-match checks run strictly on the server and never return `is_exact_match` or `solution_grid` to the browser before results are declared.
+- **Solving Time**: Recorded authoritatively on the server in `public.submissions.solving_time_seconds` for fastest-solver gifts only, never for prizes.
 
 ## Environment Variables
 See `.env.example`:
 - `NEXT_PUBLIC_SITE_URL`
+- `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`
+- `AUTH_CODE_SECRET`
+- `RESEND_API_KEY`, `RESEND_FROM_EMAIL`
+- `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`
+- `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`
 
 ## Database Tables
-*(None yet — database migrations will be added in Phase 1 Auth & Accounts.)*
+Phase 1 (`supabase/migrations/20261219000001_phase1_auth_and_accounts.sql`):
+- `public.profiles`, `public.verification_codes`, `public.site_settings`, `public.auth_events`.
+
+Phase 2 (run in order in Supabase SQL Editor):
+1. `supabase/migrations/20261220000001_phase2_puzzles.sql` — `public.puzzles` (1-100, starting grid, open/close dates).
+2. `supabase/migrations/20261220000002_phase2_official_solutions.sql` — `public.official_solutions` (`service_role` only).
+3. `supabase/migrations/20261220000003_phase2_submissions.sql` — `public.submissions` (server-only writes, own-row select, `solving_time_seconds`, `is_exact_match`).
+4. `supabase/migrations/20261220000004_phase2_sample_puzzles.sql` — 3 sample puzzles & solutions.
+
+Phase 1 Grant Fix (if not already run):
+- `supabase/migrations/20261221000001_grant_service_role.sql` — explicit `service_role` grants for Phase 1 tables.
+
+Phase 3 (run in order in Supabase SQL Editor):
+1. `supabase/migrations/20261222000001_phase3_profile_prefs.sql` — adds onboarding/notification prefs & `auth_provider` to `public.profiles`.
+2. `supabase/migrations/20261222000002_phase3_purchase_proofs.sql` — `public.purchase_proofs` (order ID, normalized ID, duplicate flag, screenshot & book photo paths, rejection details).
+3. `supabase/migrations/20261222000003_phase3_puzzle_photos.sql` — `public.puzzle_photos` (FK to `public.puzzles(puzzle_number)`).
+4. `supabase/migrations/20261222000004_phase3_storage_buckets.sql` — private `purchase-proofs` and `puzzle-photos` buckets with zero `anon`/`authenticated` policies.
 
 ## What Is Done
-- **Landing Page Final Version 1** (`src/app/page.tsx`):
-  - Exact Stitch palette, typography (`Gelasio`, `PT Sans`, `Red Hat Mono`, `Material Symbols Outlined`), and section layout, responsive for 390px mobile.
-  - Reusable `PublicHeader` (with 390px mobile menu dropdown), `BrandLogo`, `SiteFooter`, and `CountdownWidget` (hero Sudoku-cell tiles + scroll-triggered draggable floating bar with `localStorage` position persistence).
-  - Server time endpoint `GET /api/time` so countdown never relies on the user's device clock.
+- **Landing Page Final Version 1** (`/`): Exact Stitch layout, reusable `PublicHeader`, `SiteFooter`, server-synced `CountdownWidget` (`/api/time`).
+- **Phase 1: Auth & Accounts**: `/signup`, `/login`, `/forgot-password`, `/check-email`, `/reset-password`, `/verify-email` (6-digit code, 30s resend), `/account-deleted`, `/api/auth/*`, middleware.
+- **Phase 2: Puzzles & Autosave**:
+  - Stitch designs fetched into `design/phase2/`.
+  - Upgraded `/dashboard` (Free Player Dashboard with progress bar, 10-tile browser, Amazon book card, Prizes box).
+  - `/puzzles` (all 100 puzzles grid), `/puzzles/[number]` (interactive Sudoku grid with row/col/box tinting, same-digit glow, disappear-at-9 number pad, red duplicate rule-check banner, debounced server autosave, server-side submit without revealing match), `/my-submissions` (all 100 on one page with search & status filters).
+  - API routes: `GET /api/puzzles`, `GET /api/puzzles/[number]`, `PUT /api/puzzles/[number]/save`, `POST /api/puzzles/[number]/submit`.
+  - Import script: `scripts/import-puzzles.mjs` (supports JSON/CSV and `--dry-run`) with 3 sample puzzles in `data/sample-puzzles.json`.
+  - Shared `SignedInHeader` (Dashboard, Puzzles, Settings, name chip, Log out, 390px mobile menu).
+- **Phase 3: Proof of Purchase, Puzzle Photos, Settings & Onboarding**:
+  - Stitch designs fetched into `design/phase3/`.
+  - Shared `MinimalHeader` (logo + Log out only).
+  - `/how-do-you-want-to-play` (`POST /api/onboarding`), `/upload-proof` (`POST /api/proof/upload-url` + `POST /api/proof`), `/settings` (`PATCH /api/settings/profile`, `POST /api/settings/password`, `POST /api/settings/delete-account`).
+  - Book owner puzzle photo uploader (`POST /api/puzzles/[number]/photo/upload-url` + `POST /api/puzzles/[number]/photo`) integrated into `SudokuPlayer` (States A uploaded, B replace, C locked after `results_declared`). Never tells players when photos are checked.
+  - Direct-to-storage signed upload URLs: files bypass Next.js API routes (avoiding serverless body limits). Server issues a one-time signed upload URL for a user-scoped UUID path after auth, ownership, declared size/type, and rate-limit checks; then a second confirm call re-downloads the object, verifies magic bytes + real size + declared MIME, deletes invalid objects immediately, enforces atomic status/partial-replacement guards, rolls back on DB failure, and deletes old replaced files only after DB commit.
+  - Production rate limiting requires `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` (throws an error if missing in production; in-memory fallback is development only).
+  - Password updates use standard `supabase.auth.updateUser({ password })` so the current session stays valid.
+  - Notification save failures display a clear error message in Settings.
+  - No new environment variables were added for Phase 3.
+  - Private storage with zero `anon`/`authenticated` policies; short-lived signed URLs issued server-side after ownership check (with `forceDownload` for PDFs).
+  - Server-side file validation (magic bytes, declared MIME match, size caps: 5 MB screenshot, 10 MB photo), rate limiting, duplicate Order ID flagging (never blocking).
+  - Account deletion removes every file in both buckets before calling `deleteUser`.
+  - Dev-only proof review endpoint `POST /api/dev/proof-review` (returns `404` unless `NODE_ENV === "development"`).
+  - Dashboard shows all 4 proof statuses (`not_uploaded`, `pending`, `approved`, `rejected`) with country-specific Amazon links.
+  - `.env.example` cleaned of real values.
+
+## Left To Build
+- **Phase 4**: Admin area (separate URL, email + 6-digit code login, proof review UI, puzzle setup, submissions export, audit log).
+- **Phase 5**: Countdown widget full integration across signed-in/public views, transactional emails (proof approved/rejected, contact form), static/legal pages.
+- **Phase 6**: Results declaration, matching engine, player Results page, prize verification.

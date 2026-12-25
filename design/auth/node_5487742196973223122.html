@@ -1,0 +1,288 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Email — Billionaire by Sudoku</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="875608d84e617c89===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#14244B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1F2F56',
+        'on-primary-container': '#EEF0FF',
+        'secondary': '#795900',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FEC647',
+        'on-secondary-container': '#261900',
+        'accent': '#F6BE39',
+        'on-accent': '#14244B',
+        'gold': '#795900',
+        'on-gold': '#FFFFFF',
+        'gold-container': '#FFDFA0',
+        'on-gold-container': '#261A00',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFCA',
+        'on-success-container': '#00210A',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'background': '#FCF9F3',
+        'on-background': '#081940',
+        'surface': '#FCF9F3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F6F3ED',
+        'surface-container': '#F0EEE8',
+        'surface-container-high': '#EBE8E2',
+        'on-surface': '#081940',
+        'on-surface-variant': '#37456E',
+        'outline': '#5F5E5A',
+        'outline-variant': '#D5D1C8',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-lg': '64px',
+        'tap-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&amp;family=PT+Sans:wght@400;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Shared Minimal Top Navigation -->
+  <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl h-20 flex items-center justify-between gap-gutter-sm md:gap-gutter-lg">
+      <a href="../landing-desktop-v5-countdown/LandingDesktopV5Countdown.html" class="flex items-center gap-gutter-sm min-h-tap-target rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="w-10 h-10 rounded-sm bg-primary text-accent flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">grid_on</span>
+        </span>
+        <span class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">Billionaire <span class="font-body font-normal text-on-surface-variant">by Sudoku</span></span>
+      </a>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <a href="../landing-desktop-v5-countdown/LandingDesktopV5Countdown.html" class="inline-flex items-center min-h-tap-target px-gutter-xs font-body text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline transition-colors duration-state-change" data-design-text-token="body-md">Log out</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center px-gutter-xl py-section-lg">
+    <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full max-w-lg bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl shadow-sm flex flex-col gap-gutter-lg text-center">
+      <header class="flex flex-col items-center gap-gutter-md">
+        <div class="w-16 h-16 rounded-full bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">mail</span>
+        </div>
+
+        <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Check your email</h1>
+
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          We sent a 6-digit code to <strong class="font-bold text-on-surface">rahul@email.com</strong>. Enter it below to verify your account.
+        </p>
+      </header>
+
+      <form id="verify-form" class="flex flex-col gap-gutter-lg" onsubmit="return false;">
+        <fieldset class="flex flex-col gap-gutter-sm">
+          <legend class="sr-only">6-digit verification code</legend>
+          <div class="grid grid-cols-6 gap-gutter-sm max-w-sm mx-auto w-full">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1" class="otp-box w-full h-14 text-center font-mono text-title-lg tabular-nums rounded-md bg-surface-container-lowest border-2 border-outline-variant text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 2" class="otp-box w-full h-14 text-center font-mono text-title-lg tabular-nums rounded-md bg-surface-container-lowest border-2 border-outline-variant text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 3" class="otp-box w-full h-14 text-center font-mono text-title-lg tabular-nums rounded-md bg-surface-container-lowest border-2 border-outline-variant text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 4" class="otp-box w-full h-14 text-center font-mono text-title-lg tabular-nums rounded-md bg-surface-container-lowest border-2 border-outline-variant text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 5" class="otp-box w-full h-14 text-center font-mono text-title-lg tabular-nums rounded-md bg-surface-container-lowest border-2 border-outline-variant text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 6" class="otp-box w-full h-14 text-center font-mono text-title-lg tabular-nums rounded-md bg-surface-container-lowest border-2 border-outline-variant text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </div>
+        </fieldset>
+
+        <button id="verify-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center min-h-tap-target px-gutter-lg py-3 rounded-md bg-primary text-on-primary border-2 border-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Verify email</span>
+        </button>
+      </form>
+
+      <div class="flex flex-col items-center gap-gutter-xs pt-gutter-xs">
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Did not get the code?
+          <button id="resend-btn" type="button" disabled class="inline-flex items-center font-label text-label-lg text-outline cursor-not-allowed ml-1 tabular-nums">
+            <span data-design-text-token="label-lg">Resend code (30s)</span>
+          </button>
+        </p>
+
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Wrong email?
+          <a href="../signup-desktop/SignUpDesktop.html" class="font-label text-label-lg text-primary hover:underline underline-offset-4 ml-1" data-design-text-token="label-lg">Change it</a>
+        </p>
+
+        <p class="font-body text-body-md text-outline pt-gutter-xs" data-design-text-token="body-md">
+          Check your spam folder too.
+        </p>
+
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Need help?
+          <a href="mailto:support@winbysudoku.com" class="font-label text-label-lg text-primary hover:underline underline-offset-4 ml-1" data-design-text-token="label-lg">Contact us</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="bg-surface-container-lowest border-t border-outline-variant mt-auto">
+    <div class="max-w-6xl mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded-sm bg-primary text-accent flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">grid_on</span>
+          </span>
+          <span class="font-headline text-title-md text-primary" data-design-text-token="title-md">Billionaire <span class="font-body font-normal text-on-surface-variant">by Sudoku</span></span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-xl">
+          <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-gutter-lg">
+            <a href="../official-rules-desktop/OfficialRulesDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-xs font-body text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline" data-design-text-token="body-md">Rules</a>
+            <a href="../terms-of-use-desktop/TermsOfUseDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-xs font-body text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline" data-design-text-token="body-md">Terms</a>
+            <a href="../privacy-notice-desktop/PrivacyNoticeDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-xs font-body text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline" data-design-text-token="body-md">Privacy</a>
+            <a href="../faq-desktop/FaqDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-xs font-body text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline" data-design-text-token="body-md">FAQ</a>
+          </nav>
+
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-variant whitespace-nowrap">Connect with us</span>
+            <div class="flex items-center gap-2">
+              <a href="mailto:support@winbysudoku.com" aria-label="Email support@winbysudoku.com" class="w-10 h-10 rounded-full border border-outline-variant text-primary inline-flex items-center justify-center hover:bg-accent hover:border-accent hover:text-on-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+              </a>
+              <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Billionaire by Sudoku on LinkedIn" class="w-10 h-10 rounded-full border border-outline-variant text-primary inline-flex items-center justify-center hover:bg-accent hover:border-accent hover:text-on-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              </a>
+              <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Billionaire by Sudoku on Facebook" class="w-10 h-10 rounded-full border border-outline-variant text-primary inline-flex items-center justify-center hover:bg-accent hover:border-accent hover:text-on-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+              </a>
+              <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Billionaire by Sudoku on Instagram" class="w-10 h-10 rounded-full border border-outline-variant text-primary inline-flex items-center justify-center hover:bg-accent hover:border-accent hover:text-on-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+              </a>
+              <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="Billionaire by Sudoku on YouTube" class="w-10 h-10 rounded-full border border-outline-variant text-primary inline-flex items-center justify-center hover:bg-accent hover:border-accent hover:text-on-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3v6z"></path></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="font-body text-body-md text-outline" data-design-text-token="body-md">
+        winbysudoku.com • Grand prize: one billion US dollars ($1,000,000,000). Official rules apply.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const boxes = Array.from(document.querySelectorAll('.otp-box'));
+    boxes.forEach((box, index) => {
+      box.addEventListener('input', (e) => {
+        const val = e.target.value.replace(/\D/g, '');
+        e.target.value = val.slice(0, 1);
+        if (val && index < boxes.length - 1) {
+          boxes[index + 1].focus();
+        }
+      });
+      box.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !box.value && index > 0) {
+          boxes[index - 1].focus();
+        }
+      });
+      box.addEventListener('paste', (e) => {
+        const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+        if (pasted.length) {
+          e.preventDefault();
+          pasted.split('').forEach((ch, idx) => {
+            if (boxes[idx]) boxes[idx].value = ch;
+          });
+          const focusIndex = Math.min(pasted.length, boxes.length - 1);
+          boxes[focusIndex].focus();
+        }
+      });
+    });
+
+    const form = document.getElementById('verify-form');
+    if (form) {
+      form.addEventListener('submit', () => {
+        window.location.href = '../verify-email-success-desktop/VerifyEmailSuccessDesktop.html';
+      });
+    }
+
+    const resendBtn = document.getElementById('resend-btn');
+    if (resendBtn) {
+      let seconds = 30;
+      const label = resendBtn.querySelector('span');
+      const timer = setInterval(() => {
+        seconds -= 1;
+        if (seconds <= 0) {
+          clearInterval(timer);
+          resendBtn.disabled = false;
+          resendBtn.className = 'inline-flex items-center font-label text-label-lg text-primary hover:underline underline-offset-4 ml-1 cursor-pointer';
+          if (label) label.textContent = 'Resend code';
+        } else if (label) {
+          label.textContent = `Resend code (${seconds}s)`;
+        }
+      }, 1000);
+    }
+  </script>
+
+
+</body></html>

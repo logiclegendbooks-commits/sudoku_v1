@@ -1,0 +1,628 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Free Player — Billionaire by Sudoku</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="875608d84e617c89===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#14244B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1F2F56',
+        'on-primary-container': '#EEF0FF',
+        'secondary': '#795900',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FEC647',
+        'on-secondary-container': '#261900',
+        'accent': '#F6BE39',
+        'on-accent': '#14244B',
+        'gold': '#795900',
+        'on-gold': '#FFFFFF',
+        'gold-container': '#FFDFA0',
+        'on-gold-container': '#261A00',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFCA',
+        'on-success-container': '#00210A',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'background': '#FCF9F3',
+        'on-background': '#081940',
+        'surface': '#FCF9F3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F6F3ED',
+        'surface-container': '#F0EEE8',
+        'surface-container-high': '#EBE8E2',
+        'on-surface': '#081940',
+        'on-surface-variant': '#37456E',
+        'outline': '#5F5E5A',
+        'outline-variant': '#D5D1C8',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-lg': '64px',
+        'tap-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&amp;family=PT+Sans:wght@400;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Shared Logged-In Top Navigation -->
+  <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl h-20 flex items-center justify-between gap-gutter-sm md:gap-gutter-lg">
+      <a href="../free-player-dashboard-desktop/FreePlayerDashboardDesktop.html" class="flex items-center gap-gutter-sm min-h-tap-target rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="w-10 h-10 rounded-sm bg-primary text-accent flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">grid_on</span>
+        </span>
+        <span class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">Billionaire <span class="font-body font-normal text-on-surface-variant">by Sudoku</span></span>
+      </a>
+
+      <nav aria-label="Main navigation" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="../free-player-dashboard-desktop/FreePlayerDashboardDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-sm font-body text-body-md text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="body-md">Dashboard</a>
+        <a href="../puzzle-free-desktop/PuzzleFreeDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-sm font-body text-body-md text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="body-md">Puzzles</a>
+        <a href="../settings-free-desktop/SettingsFreeDesktop.html" aria-current="page" class="inline-flex items-center min-h-tap-target px-gutter-sm font-label text-label-lg text-primary border-b-2 border-primary" data-design-text-token="label-lg">Settings</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <div class="inline-flex items-center gap-gutter-sm min-h-tap-target px-gutter-sm py-1 rounded-full bg-surface-container-low border border-outline-variant">
+          <span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md font-bold shrink-0" aria-hidden="true">R</span>
+          <span class="font-label text-label-lg text-on-surface pr-gutter-xs" data-design-text-token="label-lg">Rahul</span>
+        </div>
+        <a href="../landing-desktop-v5-countdown/LandingDesktopV5Countdown.html" class="inline-flex items-center min-h-tap-target px-gutter-xs font-body text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline transition-colors duration-state-change" data-design-text-token="body-md">Log out</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="settings" class="flex-1 w-full max-w-6xl mx-auto px-gutter-xl py-section-sm flex flex-col gap-gutter-lg">
+
+    <!-- Back Link & Page Title -->
+    <div class="flex flex-col gap-gutter-sm">
+      <a href="../free-player-dashboard-desktop/FreePlayerDashboardDesktop.html" class="inline-flex items-center gap-gutter-xs min-h-tap-target w-fit font-label text-label-lg text-primary hover:underline underline-offset-4">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg">Back to dashboard</span>
+      </a>
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <h1 class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">Settings</h1>
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-md font-bold text-on-surface-variant">
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">person</span>
+          <span>Free player</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Two-Column Settings Layout -->
+    <div class="grid grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Left Side Section Menu -->
+      <aside aria-label="Settings sections" class="col-span-3 sticky top-24 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-sm flex flex-col gap-1">
+        <a href="#profile" data-sec-link="profile" class="sec-nav-link inline-flex items-center gap-gutter-sm min-h-tap-target px-gutter-md rounded-sm bg-primary/10 text-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">badge</span>
+          <span>Profile</span>
+        </a>
+        <a href="#book-ownership" data-sec-link="book-ownership" class="sec-nav-link inline-flex items-center gap-gutter-sm min-h-tap-target px-gutter-md rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-primary font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+          <span>Book ownership</span>
+        </a>
+        <a href="#password" data-sec-link="password" class="sec-nav-link inline-flex items-center gap-gutter-sm min-h-tap-target px-gutter-md rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-primary font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+          <span>Password</span>
+        </a>
+        <a href="#notifications" data-sec-link="notifications" class="sec-nav-link inline-flex items-center gap-gutter-sm min-h-tap-target px-gutter-md rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-primary font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+          <span>Notifications</span>
+        </a>
+        <a href="#connect-with-us" data-sec-link="connect-with-us" class="sec-nav-link inline-flex items-center gap-gutter-sm min-h-tap-target px-gutter-md rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-primary font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">forum</span>
+          <span>Connect with us</span>
+        </a>
+        <a href="#security" data-sec-link="security" class="sec-nav-link inline-flex items-center gap-gutter-sm min-h-tap-target px-gutter-md rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-primary font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">shield</span>
+          <span>Security</span>
+        </a>
+        <a href="#privacy" data-sec-link="privacy" class="sec-nav-link inline-flex items-center gap-gutter-sm min-h-tap-target px-gutter-md rounded-sm text-error hover:bg-error-container/40 font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete_forever</span>
+          <span>Privacy</span>
+        </a>
+      </aside>
+
+      <!-- Right Stacked Section Cards -->
+      <div class="col-span-9 flex flex-col gap-gutter-lg">
+
+        <!-- 1. Profile -->
+        <section id="profile" class="scroll-mt-24 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Profile</h2>
+              <p class="font-body text-body-md text-on-surface-variant mt-1">Manage your display name, email, and country.</p>
+            </div>
+          </div>
+
+          <form id="profile-form" class="flex flex-col gap-gutter-md">
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="profile-name" class="font-label text-label-lg text-on-surface">Name</label>
+                <input id="profile-name" type="text" value="Rahul Sharma" class="min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="profile-email" class="font-label text-label-lg text-on-surface">Email</label>
+                <input id="profile-email" type="email" value="rahul@example.com" readonly aria-readonly="true" class="min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-low font-body text-body-md text-on-surface-variant cursor-not-allowed">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs max-w-md">
+              <label for="profile-country" class="font-label text-label-lg text-on-surface">Country</label>
+              <select id="profile-country" class="min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                <option value="India" selected>India</option>
+                <option value="United States">United States</option>
+                <option value="United Kingdom">United Kingdom</option>
+                <option value="Canada">Canada</option>
+                <option value="Australia">Australia</option>
+                <option value="Germany">Germany</option>
+                <option value="Japan">Japan</option>
+              </select>
+              <p class="font-body text-body-md text-on-surface-variant">Your country decides which Amazon link you see.</p>
+            </div>
+
+            <div class="flex items-center gap-gutter-md pt-gutter-xs">
+              <button type="submit" class="inline-flex items-center justify-center min-h-tap-target px-gutter-lg rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+                Save changes
+              </button>
+              <span id="profile-saved-msg" class="hidden inline-flex items-center gap-gutter-xs font-label text-label-md font-bold text-success">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                <span>Changes saved</span>
+              </span>
+            </div>
+          </form>
+        </section>
+
+        <!-- 2. Book ownership (Free Player Upgrade) -->
+        <section id="book-ownership" class="scroll-mt-24 bg-surface-container-lowest border-2 border-accent/60 rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-start justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+            <div>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-gold-container text-on-gold-container font-label text-label-md font-bold mb-gutter-xs">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">workspace_premium</span>
+                <span>Upgrade to Book Owner</span>
+              </span>
+              <h2 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Own the book? Become a book owner.</h2>
+              <p class="font-body text-body-md text-on-surface-variant mt-1">Don&#39;t have the book yet? <a id="amazon-country-link" href="https://www.amazon.in" target="_blank" rel="noopener noreferrer" class="font-label font-bold text-primary underline underline-offset-4 hover:text-primary-container">Get it on Amazon</a>.</p>
+              <p class="font-body text-body-md text-on-surface-variant mt-2">Upload your Amazon order ID and a screenshot of your order to play for $1,000 on every puzzle you match.</p>
+            </div>
+          </div>
+
+          <form id="book-proof-form" class="flex flex-col gap-gutter-md" action="../settings-free-proof-success-desktop/SettingsFreeProofSuccessDesktop.html">
+            <div class="flex flex-col gap-gutter-xs max-w-md">
+              <label for="amazon-order-id" class="font-label text-label-lg text-on-surface">Amazon order ID</label>
+              <input id="amazon-order-id" type="text" placeholder="123-1234567-1234567" class="min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest font-mono text-mono-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface">Order screenshot</span>
+              <label for="order-screenshot" class="border-2 border-dashed border-outline-variant hover:border-primary rounded-md bg-surface-container-low p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-xs cursor-pointer transition-colors duration-state-change">
+                <span class="w-12 h-12 rounded-full bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-primary">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cloud_upload</span>
+                </span>
+                <span id="upload-filename" class="font-label text-label-lg text-primary">Click to choose a file or drag and drop</span>
+                <span class="font-body text-body-md text-on-surface-variant">JPG, PNG or PDF, up to 5 MB</span>
+                <input id="order-screenshot" type="file" accept=".jpg,.jpeg,.png,.pdf" class="sr-only">
+              </label>
+              <p class="font-body text-body-md text-on-surface-variant">Please hide your card number and home address before uploading.</p>
+            </div>
+
+            <p class="font-body text-body-md text-on-surface">After you submit, your account switches to Book Owner while we check your proof. You can keep solving puzzles.</p>
+
+            <div class="pt-gutter-xs">
+              <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs min-h-tap-target px-gutter-xl rounded-sm bg-accent text-on-accent font-label text-label-lg font-bold hover:bg-secondary-container transition-colors duration-state-change shadow-sm">
+                <span>Submit proof</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- 3. Password -->
+        <section id="password" class="scroll-mt-24 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="border-b border-outline-variant pb-gutter-md">
+            <h2 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Password</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">Keep your account protected with a strong password.</p>
+          </div>
+
+          <form id="password-form" class="flex flex-col gap-gutter-md max-w-md" action="../settings-free-pw-success-desktop/SettingsFreePwSuccessDesktop.html">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="current-pw" class="font-label text-label-lg text-on-surface">Current password</label>
+              <input id="current-pw" type="password" placeholder="Enter current password" class="min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="new-pw" class="font-label text-label-lg text-on-surface">New password</label>
+              <input id="new-pw" type="password" value="SudokuWinner2026" class="min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+              <div class="flex items-center gap-gutter-sm pt-1" aria-live="polite">
+                <div class="flex-1 grid grid-cols-3 gap-1.5" aria-hidden="true">
+                  <span id="pw-bar-1" class="h-1.5 rounded-full bg-success transition-colors"></span>
+                  <span id="pw-bar-2" class="h-1.5 rounded-full bg-success transition-colors"></span>
+                  <span id="pw-bar-3" class="h-1.5 rounded-full bg-success transition-colors"></span>
+                </div>
+                <span id="pw-strength-label" class="font-label text-label-md font-bold text-success">Strong</span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="confirm-pw" class="font-label text-label-lg text-on-surface">Confirm password</label>
+              <input id="confirm-pw" type="password" value="SudokuWinner2025" aria-invalid="true" class="min-h-tap-target px-gutter-md rounded-sm border-2 border-error bg-surface-container-lowest font-body text-body-md text-on-surface focus:border-error focus:ring-2 focus:ring-error/20">
+              <p class="font-body text-body-md text-error font-bold">The new passwords do not match.</p>
+            </div>
+            <div class="flex items-center gap-gutter-md pt-gutter-xs">
+              <button type="submit" class="inline-flex items-center justify-center min-h-tap-target px-gutter-lg rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+                Update password
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- 4. Notifications -->
+        <section id="notifications" class="scroll-mt-24 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+          <div class="border-b border-outline-variant pb-gutter-md">
+            <h2 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Notifications</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">Choose which email updates you want to receive.</p>
+          </div>
+
+          <div class="divide-y divide-outline-variant">
+            <div class="py-gutter-md flex items-center justify-between gap-gutter-md">
+              <div>
+                <p class="font-label text-label-lg text-on-surface">Results announcement</p>
+                <p class="font-body text-body-md text-on-surface-variant">Receive an email when contest winners and solutions are published.</p>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Results announcement" class="toggle-switch relative inline-flex h-8 w-14 shrink-0 items-center rounded-full bg-primary transition-colors duration-state-change">
+                <span class="toggle-knob inline-block h-6 w-6 translate-x-7 rounded-full bg-on-primary transition-transform duration-state-change"></span>
+              </button>
+            </div>
+
+            <div class="py-gutter-md flex items-center justify-between gap-gutter-md">
+              <div>
+                <p class="font-label text-label-lg text-on-surface">Product updates</p>
+                <p class="font-body text-body-md text-on-surface-variant">Occasional news about new Sudoku puzzles and site features.</p>
+              </div>
+              <button type="button" role="switch" aria-checked="false" aria-label="Product updates" class="toggle-switch relative inline-flex h-8 w-14 shrink-0 items-center rounded-full bg-outline-variant transition-colors duration-state-change">
+                <span class="toggle-knob inline-block h-6 w-6 translate-x-1 rounded-full bg-surface-container-lowest transition-transform duration-state-change"></span>
+              </button>
+            </div>
+          </div>
+        </section>
+        <!-- Connect with us -->
+        <section id="connect-with-us" class="scroll-mt-24 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="border-b border-outline-variant pb-gutter-md">
+            <h2 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Connect with us</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">Questions about the contest, your proof or your account? We are happy to help.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md rounded-sm border border-outline-variant bg-surface-container-low px-gutter-lg py-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+              </span>
+              <span class="font-body text-body-md font-bold text-primary">support@winbysudoku.com</span>
+            </div>
+            <a href="mailto:support@winbysudoku.com" class="inline-flex items-center justify-center gap-gutter-xs min-h-tap-target px-gutter-lg rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+              <span>Email us</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-lg hover:border-accent hover:bg-accent/10 transition-colors duration-state-change">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-lg hover:border-accent hover:bg-accent/10 transition-colors duration-state-change">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+              <span>Facebook</span>
+            </a>
+            <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-lg hover:border-accent hover:bg-accent/10 transition-colors duration-state-change">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+              <span>Instagram</span>
+            </a>
+            <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-lg hover:border-accent hover:bg-accent/10 transition-colors duration-state-change">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3v6z"></path></svg>
+              <span>YouTube</span>
+            </a>
+          </div>
+
+          <p class="font-body text-body-sm text-on-surface-variant">We usually reply within 2 working days.</p>
+        </section>
+
+        <!-- 5. Security -->
+        <section id="security" class="scroll-mt-24 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl flex flex-wrap items-center justify-between gap-gutter-lg">
+          <div class="max-w-lg">
+            <h2 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Security</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">Sign out of every browser and device where your account is currently open.</p>
+          </div>
+          <a href="../landing-desktop-v5-countdown/LandingDesktopV5Countdown.html" class="inline-flex items-center justify-center gap-gutter-xs min-h-tap-target px-gutter-lg rounded-sm border border-primary text-primary font-label text-label-lg hover:bg-primary/5 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+            <span>Log out from all devices</span>
+          </a>
+        </section>
+
+        <!-- 6. Privacy -->
+        <section id="privacy" class="scroll-mt-24 bg-surface-container-lowest border border-error/40 rounded-md p-gutter-xl flex flex-wrap items-center justify-between gap-gutter-lg">
+          <div class="max-w-lg">
+            <h2 class="font-headline text-headline-sm text-error" data-design-text-token="headline-sm">Privacy</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-1 text-balance">This permanently deletes your account, your progress and your uploaded files.</p>
+          </div>
+          <button id="open-delete-modal-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-tap-target px-gutter-lg rounded-sm bg-error text-on-error font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete_forever</span>
+            <span>Delete my account</span>
+          </button>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Delete Account Confirmation Modal -->
+  <div id="delete-modal" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title" class="hidden fixed inset-0 z-50 bg-on-surface/60 flex items-center justify-center p-gutter-md">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-md max-w-md w-full p-gutter-xl flex flex-col gap-gutter-md shadow-xl">
+      <div class="flex items-start gap-gutter-sm">
+        <span class="w-10 h-10 rounded-full bg-error-container text-error flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">warning</span>
+        </span>
+        <div>
+          <h3 id="delete-modal-title" class="font-headline text-headline-sm text-primary">Delete your account?</h3>
+          <p class="font-body text-body-md text-on-surface-variant mt-1">This permanently deletes your account, your progress and your uploaded files.</p>
+        </div>
+      </div>
+
+      <p class="font-body text-body-md text-on-surface font-bold">You will lose your submitted puzzles and any chance at the prizes.</p>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="delete-confirm-input" class="font-label text-label-lg text-on-surface">Type <span class="font-mono text-error">DELETE</span> to confirm</label>
+        <input id="delete-confirm-input" type="text" placeholder="DELETE" autocomplete="off" class="min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest font-mono text-mono-md text-on-surface focus:border-error focus:ring-2 focus:ring-error/20">
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="delete-password-input" class="font-label text-label-lg text-on-surface">Enter your password to confirm</label>
+        <input id="delete-password-input" type="password" placeholder="Enter your password" autocomplete="current-password" class="min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest font-body text-body-md text-on-surface focus:border-error focus:ring-2 focus:ring-error/20">
+      </div>
+
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+        <button id="cancel-delete-btn" type="button" class="inline-flex items-center justify-center min-h-tap-target px-gutter-lg rounded-sm border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-low">Cancel</button>
+        <a id="confirm-delete-btn" href="../account-deleted-desktop/AccountDeletedDesktop.html" aria-disabled="true" class="pointer-events-none opacity-40 inline-flex items-center justify-center min-h-tap-target px-gutter-lg rounded-sm bg-error text-on-error font-label text-label-lg transition-opacity">Delete my account</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Footer -->
+  <footer class="bg-surface-container-lowest border-t border-outline-variant mt-auto">
+    <div class="max-w-6xl mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded-sm bg-primary text-accent flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">grid_on</span>
+          </span>
+          <span class="font-headline text-title-md text-primary" data-design-text-token="title-md">Billionaire <span class="font-body font-normal text-on-surface-variant">by Sudoku</span></span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-xl">
+          <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-gutter-lg">
+            <a href="../official-rules-signed-in-desktop/OfficialRulesSignedInDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-xs font-body text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline" data-design-text-token="body-md">Rules</a>
+            <a href="../terms-of-use-signed-in-desktop/TermsOfUseSignedInDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-xs font-body text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline" data-design-text-token="body-md">Terms</a>
+            <a href="../privacy-notice-signed-in-desktop/PrivacyNoticeSignedInDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-xs font-body text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline" data-design-text-token="body-md">Privacy</a>
+            <a href="../faq-signed-in-desktop/FaqSignedInDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-xs font-body text-body-md text-on-surface-variant hover:text-primary underline-offset-4 hover:underline" data-design-text-token="body-md">FAQ</a>
+          </nav>
+
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-variant whitespace-nowrap">Connect with us</span>
+            <div class="flex items-center gap-2">
+              <a href="mailto:support@winbysudoku.com" aria-label="Email support@winbysudoku.com" class="w-10 h-10 rounded-full border border-outline-variant text-primary inline-flex items-center justify-center hover:bg-accent hover:border-accent hover:text-on-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+              </a>
+              <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Billionaire by Sudoku on LinkedIn" class="w-10 h-10 rounded-full border border-outline-variant text-primary inline-flex items-center justify-center hover:bg-accent hover:border-accent hover:text-on-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              </a>
+              <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Billionaire by Sudoku on Facebook" class="w-10 h-10 rounded-full border border-outline-variant text-primary inline-flex items-center justify-center hover:bg-accent hover:border-accent hover:text-on-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+              </a>
+              <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Billionaire by Sudoku on Instagram" class="w-10 h-10 rounded-full border border-outline-variant text-primary inline-flex items-center justify-center hover:bg-accent hover:border-accent hover:text-on-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+              </a>
+              <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="Billionaire by Sudoku on YouTube" class="w-10 h-10 rounded-full border border-outline-variant text-primary inline-flex items-center justify-center hover:bg-accent hover:border-accent hover:text-on-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3v6z"></path></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="font-body text-body-md text-outline" data-design-text-token="body-md">
+        winbysudoku.com • Grand prize: one billion US dollars ($1,000,000,000). Official rules apply.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const AMAZON_URLS = {
+      'India': 'https://www.amazon.in',
+      'United States': 'https://www.amazon.com',
+      'United Kingdom': 'https://www.amazon.co.uk',
+      'Canada': 'https://www.amazon.ca',
+      'Australia': 'https://www.amazon.com.au',
+      'Germany': 'https://www.amazon.de',
+      'Japan': 'https://www.amazon.co.jp',
+    };
+    const countrySelect = document.getElementById('profile-country');
+    const amazonLink = document.getElementById('amazon-country-link');
+    countrySelect?.addEventListener('change', () => {
+      if (amazonLink) amazonLink.href = AMAZON_URLS[countrySelect.value] || 'https://www.amazon.com';
+    });
+
+    // Profile save
+    document.getElementById('profile-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('profile-saved-msg')?.classList.remove('hidden');
+    });
+
+    // Password strength indicator (Weak, Okay, Strong)
+    const newPwInput = document.getElementById('new-pw');
+    const pwBar1 = document.getElementById('pw-bar-1');
+    const pwBar2 = document.getElementById('pw-bar-2');
+    const pwBar3 = document.getElementById('pw-bar-3');
+    const pwStrengthLabel = document.getElementById('pw-strength-label');
+
+    newPwInput?.addEventListener('input', () => {
+      const val = newPwInput.value;
+      if (!val) {
+        pwBar1.className = 'h-1.5 rounded-full bg-outline-variant transition-colors';
+        pwBar2.className = 'h-1.5 rounded-full bg-outline-variant transition-colors';
+        pwBar3.className = 'h-1.5 rounded-full bg-outline-variant transition-colors';
+        pwStrengthLabel.className = 'font-label text-label-md font-bold text-on-surface-variant';
+        pwStrengthLabel.textContent = 'Weak · Okay · Strong';
+        return;
+      }
+      const hasMixed = /[a-z]/.test(val) && /[A-Z]/.test(val) && /[0-9]/.test(val);
+      if (val.length >= 10 && hasMixed) {
+        pwBar1.className = 'h-1.5 rounded-full bg-success transition-colors';
+        pwBar2.className = 'h-1.5 rounded-full bg-success transition-colors';
+        pwBar3.className = 'h-1.5 rounded-full bg-success transition-colors';
+        pwStrengthLabel.className = 'font-label text-label-md font-bold text-success';
+        pwStrengthLabel.textContent = 'Strong';
+      } else if (val.length >= 8) {
+        pwBar1.className = 'h-1.5 rounded-full bg-accent transition-colors';
+        pwBar2.className = 'h-1.5 rounded-full bg-accent transition-colors';
+        pwBar3.className = 'h-1.5 rounded-full bg-outline-variant transition-colors';
+        pwStrengthLabel.className = 'font-label text-label-md font-bold text-gold';
+        pwStrengthLabel.textContent = 'Okay';
+      } else {
+        pwBar1.className = 'h-1.5 rounded-full bg-error transition-colors';
+        pwBar2.className = 'h-1.5 rounded-full bg-outline-variant transition-colors';
+        pwBar3.className = 'h-1.5 rounded-full bg-outline-variant transition-colors';
+        pwStrengthLabel.className = 'font-label text-label-md font-bold text-error';
+        pwStrengthLabel.textContent = 'Weak';
+      }
+    });
+
+    // File upload label + Book ownership proof submit
+    document.getElementById('order-screenshot')?.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (file) {
+        const label = document.getElementById('upload-filename');
+        if (label) label.textContent = file.name;
+      }
+    });
+
+    // Notification switches
+    document.querySelectorAll('.toggle-switch').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const checked = btn.getAttribute('aria-checked') === 'true';
+        const next = !checked;
+        btn.setAttribute('aria-checked', String(next));
+        const knob = btn.querySelector('.toggle-knob');
+        if (next) {
+          btn.classList.remove('bg-outline-variant');
+          btn.classList.add('bg-primary');
+          knob?.classList.remove('translate-x-1', 'bg-surface-container-lowest');
+          knob?.classList.add('translate-x-7', 'bg-on-primary');
+        } else {
+          btn.classList.remove('bg-primary');
+          btn.classList.add('bg-outline-variant');
+          knob?.classList.remove('translate-x-7', 'bg-on-primary');
+          knob?.classList.add('translate-x-1', 'bg-surface-container-lowest');
+        }
+      });
+    });
+
+    // Delete account modal
+    const delModal = document.getElementById('delete-modal');
+    const delInput = document.getElementById('delete-confirm-input');
+    const delPwInput = document.getElementById('delete-password-input');
+    const delConfirmBtn = document.getElementById('confirm-delete-btn');
+
+    function updateDeleteBtnState() {
+      const valid = delInput?.value.trim() === 'DELETE' && (delPwInput?.value.length || 0) > 0;
+      if (valid) {
+        delConfirmBtn?.classList.remove('pointer-events-none', 'opacity-40');
+        delConfirmBtn?.setAttribute('aria-disabled', 'false');
+      } else {
+        delConfirmBtn?.classList.add('pointer-events-none', 'opacity-40');
+        delConfirmBtn?.setAttribute('aria-disabled', 'true');
+      }
+    }
+
+    document.getElementById('open-delete-modal-btn')?.addEventListener('click', () => {
+      delModal?.classList.remove('hidden');
+      if (delInput) delInput.value = '';
+      if (delPwInput) delPwInput.value = '';
+      updateDeleteBtnState();
+      delInput?.focus();
+    });
+
+    document.getElementById('cancel-delete-btn')?.addEventListener('click', () => {
+      delModal?.classList.add('hidden');
+    });
+
+    delInput?.addEventListener('input', updateDeleteBtnState);
+    delPwInput?.addEventListener('input', updateDeleteBtnState);
+  </script>
+
+
+</body></html>

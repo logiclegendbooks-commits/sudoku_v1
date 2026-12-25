@@ -15,8 +15,11 @@ export const SITE_CONFIG = {
   dataRetentionPeriod: "[DATA RETENTION PERIOD]",
   freePlayerWidgetCollapsible: false,
 
-  // Support & social links (placeholders)
+  // Support, sender & social links (placeholders)
   supportEmail: "support@winbysudoku.com",
+  // Local testing uses onboarding@resend.dev. Switch to "Billionaire by Sudoku <no-reply@winbysudoku.com>"
+  // once winbysudoku.com is verified in Resend (or override via RESEND_FROM_EMAIL in .env).
+  emailFromAddress: "Billionaire by Sudoku <onboarding@resend.dev>",
   socialLinks: {
     linkedin: "https://www.linkedin.com",
     facebook: "https://www.facebook.com",

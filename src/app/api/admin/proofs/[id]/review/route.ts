@@ -26,7 +26,7 @@ export async function POST(
   request: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
-  const auth = await requireAdminApi();
+  const auth = await requireAdminApi(request);
   if (!auth.ok) return auth.response;
 
   const { id } = await context.params;
@@ -56,7 +56,7 @@ export async function POST(
   const db = createSupabaseAdminClient();
   const { data: proof } = await db
     .from("purchase_proofs")
-    .select("id, user_id, order_id")
+    .select("id, user_id, order_id, status, updated_at")
     .eq("id", id)
     .maybeSingle();
 
@@ -67,7 +67,7 @@ export async function POST(
   const nowIso = new Date().toISOString();
 
   if (action === "approve") {
-    const { error: updErr } = await db
+    const { data: updated, error: updErr } = await db
       .from("purchase_proofs")
       .update({
         status: "approved",
@@ -76,10 +76,20 @@ export async function POST(
         rejection_note: null,
         reviewed_at: nowIso,
       })
-      .eq("id", proof.id);
+      .eq("id", proof.id)
+      .eq("status", proof.status)
+      .eq("updated_at", proof.updated_at)
+      .select("id")
+      .maybeSingle();
 
     if (updErr) {
       return NextResponse.json({ error: "Could not approve proof." }, { status: 500 });
+    }
+    if (!updated) {
+      return NextResponse.json(
+        { error: "This proof was modified by another action. Please refresh and try again." },
+        { status: 409 }
+      );
     }
 
     await db
@@ -102,7 +112,7 @@ export async function POST(
     return NextResponse.json({ ok: true, status: "approved" });
   }
 
-  const { error: rejErr } = await db
+  const { data: rejected, error: rejErr } = await db
     .from("purchase_proofs")
     .update({
       status: "rejected",
@@ -111,10 +121,20 @@ export async function POST(
       rejection_note: rejectionNote || null,
       reviewed_at: nowIso,
     })
-    .eq("id", proof.id);
+    .eq("id", proof.id)
+    .eq("status", proof.status)
+    .eq("updated_at", proof.updated_at)
+    .select("id")
+    .maybeSingle();
 
   if (rejErr) {
     return NextResponse.json({ error: "Could not reject proof." }, { status: 500 });
+  }
+  if (!rejected) {
+    return NextResponse.json(
+      { error: "This proof was modified by another action. Please refresh and try again." },
+      { status: 409 }
+    );
   }
 
   await db

@@ -7,9 +7,12 @@ import {
   isValidGridString,
   respectsGivenDigits,
 } from "@/lib/sudoku";
+import { computeActiveTimerStep } from "@/lib/puzzles/timer";
 
+// Strictly only currentGrid and optional sessionId. Client time values are ignored.
 const submitSchema = z.object({
   currentGrid: z.string().length(81).regex(/^[1-9]{81}$/),
+  sessionId: z.string().trim().min(8).max(80).optional(),
 });
 
 export async function POST(
@@ -52,7 +55,9 @@ export async function POST(
         .maybeSingle(),
       admin
         .from("submissions")
-        .select("id, status, started_at, solving_time_seconds")
+        .select(
+          "id, status, started_at, first_started_at, last_heartbeat_at, accumulated_ms, solving_time_ms, solving_time_seconds, active_session_id, heartbeat_count, ignored_gap_ms"
+        )
         .eq("user_id", profile.id)
         .eq("puzzle_number", puzzleNumber)
         .maybeSingle(),
@@ -68,8 +73,8 @@ export async function POST(
     return NextResponse.json({ error: "Puzzle not available yet." }, { status: 404 });
   }
 
-  const now = Date.now();
-  if (Date.parse(puzzle.closes_at) <= now) {
+  const serverNowMs = Date.now();
+  if (Date.parse(puzzle.closes_at) <= serverNowMs) {
     return NextResponse.json({ error: "Submissions are closed." }, { status: 403 });
   }
 
@@ -99,12 +104,38 @@ export async function POST(
     ? parsed.data.currentGrid === official.solution_grid
     : null;
 
-  const nowIso = new Date(now).toISOString();
-  const startedAtIso = existing?.started_at || nowIso;
-  const solvingTimeSeconds = Math.max(
-    existing?.solving_time_seconds ?? 0,
-    Math.floor((now - Date.parse(startedAtIso)) / 1000)
-  );
+  // Add the final bounded active interval and freeze solving_time_ms permanently
+  const legacyMs = ((existing?.solving_time_seconds as number) ?? 0) * 1000;
+  const currentAccumulatedMs =
+    typeof existing?.accumulated_ms === "number" && existing.accumulated_ms > 0
+      ? existing.accumulated_ms
+      : legacyMs;
+
+  const step = computeActiveTimerStep({
+    state: {
+      status: existing?.status === "in_progress" ? "in_progress" : "not_started",
+      accumulatedMs: currentAccumulatedMs,
+      lastHeartbeatMs: existing?.last_heartbeat_at
+        ? Date.parse(existing.last_heartbeat_at as string)
+        : null,
+      firstStartedMs: existing?.first_started_at
+        ? Date.parse(existing.first_started_at as string)
+        : existing?.started_at
+        ? Date.parse(existing.started_at as string)
+        : null,
+      activeSessionId: (existing?.active_session_id as string) ?? null,
+      heartbeatCount: (existing?.heartbeat_count as number) ?? 0,
+      ignoredGapMs: (existing?.ignored_gap_ms as number) ?? 0,
+    },
+    event: "heartbeat",
+    sessionId: parsed.data.sessionId ?? null,
+    serverNowMs,
+    freeze: true,
+  });
+
+  const nowIso = new Date(serverNowMs).toISOString();
+  const firstStartedIso = new Date(step.firstStartedMs).toISOString();
+  const wallClockMs = Math.max(0, serverNowMs - step.firstStartedMs);
 
   const { error: upsertErr } = await admin.from("submissions").upsert(
     {
@@ -112,10 +143,19 @@ export async function POST(
       puzzle_number: puzzleNumber,
       current_grid: parsed.data.currentGrid,
       status: "submitted",
-      started_at: startedAtIso,
+      started_at: existing?.started_at || firstStartedIso,
+      first_started_at: firstStartedIso,
       last_saved_at: nowIso,
+      last_heartbeat_at: null,
       submitted_at: nowIso,
-      solving_time_seconds: solvingTimeSeconds,
+      accumulated_ms: step.accumulatedMs,
+      solving_time_ms: step.solvingTimeMs,
+      solving_time_seconds: step.solvingTimeSeconds,
+      wall_clock_ms: wallClockMs,
+      heartbeat_count: step.heartbeatCount,
+      ignored_gap_ms: step.ignoredGapMs,
+      active_session_id: null,
+      active_session_updated_at: nowIso,
       is_exact_match: isExactMatch,
     },
     { onConflict: "user_id,puzzle_number" }
@@ -130,6 +170,7 @@ export async function POST(
     ok: true,
     status: "submitted",
     submittedAt: nowIso,
-    solvingTimeSeconds,
+    solvingTimeMs: step.solvingTimeMs,
+    solvingTimeSeconds: step.solvingTimeSeconds,
   });
 }

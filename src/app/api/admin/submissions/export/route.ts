@@ -6,19 +6,23 @@ import { getClientIp } from "@/lib/auth/events";
 
 export const dynamic = "force-dynamic";
 
-function csvCell(val: unknown): string {
-  const str = String(val ?? "");
-  return `"${str.replace(/"/g, '""')}"`;
+function csvSafeCell(val: unknown): string {
+  const raw = String(val ?? "");
+  // Neutralize spreadsheet formula injection (=, +, -, @, tab, CR)
+  const neutralized = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+  return `"${neutralized.replace(/"/g, '""')}"`;
 }
 
 export async function GET(request: NextRequest) {
-  const auth = await requireAdminApi();
+  const auth = await requireAdminApi(request);
   if (!auth.ok) return auth.response;
 
   const db = createSupabaseAdminClient();
   const { data: subs } = await db
     .from("submissions")
-    .select("user_id, puzzle_number, status, solving_time_seconds, submitted_at, updated_at")
+    .select(
+      "user_id, puzzle_number, status, solving_time_ms, solving_time_seconds, wall_clock_ms, heartbeat_count, ignored_gap_ms, submitted_at, updated_at"
+    )
     .order("puzzle_number", { ascending: true })
     .limit(5000);
 
@@ -38,23 +42,33 @@ export async function GET(request: NextRequest) {
     "country_code",
     "puzzle_number",
     "status",
-    "solving_time_seconds",
+    "solving_time_ms",
+    "wall_clock_ms",
+    "heartbeat_count",
+    "ignored_gap_ms",
     "submitted_at",
     "updated_at",
   ].join(",");
 
   const body = rows.map((s) => {
     const p = profileMap.get(s.user_id as string);
+    const activeMs =
+      typeof s.solving_time_ms === "number" && s.solving_time_ms > 0
+        ? s.solving_time_ms
+        : ((s.solving_time_seconds as number) ?? 0) * 1000;
     return [
-      csvCell(p?.email || ""),
-      csvCell(p?.full_name || ""),
-      csvCell(p?.role || ""),
-      csvCell(p?.country_code || ""),
-      csvCell(s.puzzle_number),
-      csvCell(s.status),
-      csvCell(s.solving_time_seconds ?? 0),
-      csvCell(s.submitted_at || ""),
-      csvCell(s.updated_at || ""),
+      csvSafeCell(p?.email || ""),
+      csvSafeCell(p?.full_name || ""),
+      csvSafeCell(p?.role || ""),
+      csvSafeCell(p?.country_code || ""),
+      csvSafeCell(s.puzzle_number),
+      csvSafeCell(s.status),
+      csvSafeCell(activeMs),
+      csvSafeCell(s.wall_clock_ms ?? ""),
+      csvSafeCell(s.heartbeat_count ?? 0),
+      csvSafeCell(s.ignored_gap_ms ?? 0),
+      csvSafeCell(s.submitted_at || ""),
+      csvSafeCell(s.updated_at || ""),
     ].join(",");
   });
 

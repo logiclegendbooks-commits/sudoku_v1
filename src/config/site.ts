@@ -27,6 +27,11 @@ export const SITE_CONFIG = {
     youtube: "https://www.youtube.com",
   },
 
+  // Timer integrity thresholds (flag only — never block or disqualify)
+  minReasonableSolveMs: 30_000, // 30 seconds
+  timingGapMinIgnoredMs: 60_000, // 60 seconds of ignored/missing-heartbeat gaps
+  timingGapRatioThreshold: 3, // wall-clock >= 3x active time
+
   // Country-specific Amazon links (default US)
   amazonLinks: {
     US: "https://www.amazon.com",

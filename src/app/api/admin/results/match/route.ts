@@ -9,7 +9,7 @@ import { getClientIp } from "@/lib/auth/events";
 export const dynamic = "force-dynamic";
 
 export async function POST(request: NextRequest) {
-  const auth = await requireAdminApi();
+  const auth = await requireAdminApi(request);
   if (!auth.ok) return auth.response;
 
   if (await getResultsDeclared()) {

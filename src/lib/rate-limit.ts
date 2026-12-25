@@ -11,6 +11,8 @@ type LimitAction =
   | "resetPassword"
   | "proofUpload"
   | "puzzlePhotoUpload"
+  | "puzzleHeartbeat"
+  | "puzzleSave"
   | "settingsUpdate"
   | "deleteAccount"
   | "adminRequestCode"
@@ -26,6 +28,8 @@ const ACTION_CONFIG: Record<LimitAction, { requests: number; windowMs: number; w
   resetPassword: { requests: 5, windowMs: 15 * 60 * 1000, windowLabel: "15 m" },
   proofUpload: { requests: 10, windowMs: 15 * 60 * 1000, windowLabel: "15 m" },
   puzzlePhotoUpload: { requests: 30, windowMs: 15 * 60 * 1000, windowLabel: "15 m" },
+  puzzleHeartbeat: { requests: 240, windowMs: 15 * 60 * 1000, windowLabel: "15 m" },
+  puzzleSave: { requests: 120, windowMs: 15 * 60 * 1000, windowLabel: "15 m" },
   settingsUpdate: { requests: 20, windowMs: 15 * 60 * 1000, windowLabel: "15 m" },
   deleteAccount: { requests: 3, windowMs: 15 * 60 * 1000, windowLabel: "15 m" },
   adminRequestCode: { requests: 5, windowMs: 15 * 60 * 1000, windowLabel: "15 m" },

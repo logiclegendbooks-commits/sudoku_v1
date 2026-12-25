@@ -17,7 +17,7 @@ export async function POST(
   request: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
-  const auth = await requireAdminApi();
+  const auth = await requireAdminApi(request);
   if (!auth.ok) return auth.response;
 
   if (await getResultsDeclared()) {

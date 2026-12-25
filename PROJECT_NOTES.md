@@ -12,7 +12,9 @@
 - **Legal / Widget Copy (DRAFT)**: [`src/content/legal/widget-copy.ts`](src/content/legal/widget-copy.ts) is marked `DRAFT` for legal review.
 - **Copy Rules Guard**: `npm run check:copy` ([`scripts/check-copy.mjs`](scripts/check-copy.mjs)) fails if any banned words (`guaranteed`, `you will win`, `easy money`, `chance`, `probability`) appear in `src/`.
 - **Official Solutions Protection**: Official solutions live in `public.official_solutions` with RLS enabled and zero `anon`/`authenticated` policies (revoked privileges, `service_role` only). Submission exact-match checks run strictly on the server and never return `is_exact_match` or `solution_grid` to the browser before results are declared.
-- **Solving Time**: Recorded authoritatively on the server in `public.submissions.solving_time_seconds` for fastest-solver gifts only, never for prizes.
+- **Solving Time**: Recorded authoritatively on the server in `public.submissions.solving_time_ms` (milliseconds, displayed as `mm:ss` / `h:mm:ss`) for fastest-solver gifts only, never for prizes.
+- **Official Rules Timing Note (DRAFT — plain English)**:
+  > Solving time counts only **active time** while a puzzle page is open and visible in your browser. It pauses automatically when you switch tabs, minimize the window, leave the puzzle page, or close your browser, and resumes from the server-saved value when you return. The server measures time using periodic check-ins (every 5 seconds) and caps any single gap at 7 seconds so sleep mode or lost connections do not inflate your time. If you open the same puzzle in multiple tabs, only the newest visible tab counts so time is never double-counted. When you submit a puzzle, your solving time is frozen permanently. Solving time is used only for fastest-solver gifts and never affects prize eligibility.
 
 ## Environment Variables
 See `.env.example`:
@@ -49,6 +51,8 @@ Phase 4 (run in order in Supabase SQL Editor):
 3. `supabase/migrations/20261226000003_phase4_results_engine.sql` — `public.result_runs`, `public.result_winners` (`service_role` only).
 4. `supabase/migrations/20261226000004_phase4_site_settings_flags.sql` — ensures `results_declared` and date flags in `public.site_settings`.
 5. `supabase/migrations/20261226000005_phase4_perf_indexes.sql` — performance indexes for `submissions`, `puzzle_photos`, `purchase_proofs`, `admin_audit_log`, `result_winners`, and active `admin_sessions`.
+6. `supabase/migrations/20261226000006_phase4_active_timer.sql` — adds `accumulated_ms`, `last_heartbeat_at`, `first_started_at`, `solving_time_ms`, `active_session_id`, and `active_session_updated_at` to `public.submissions`, and backfills existing rows safely from `solving_time_seconds * 1000`.
+7. `supabase/migrations/20261226000007_phase4_timer_integrity_and_security.sql` — adds `heartbeat_count`, `ignored_gap_ms`, and `wall_clock_ms` to `public.submissions`; changes `result_winners.user_id` to nullable `on delete set null`; adds atomic transactional `declare_contest_results()` RPC (`service_role` only).
 
 ## What Is Done
 - **Landing Page Final Version 1** (`/`): Exact Stitch layout, reusable `PublicHeader`, `SiteFooter`, server-synced `CountdownWidget` (`/api/time`).

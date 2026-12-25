@@ -2,11 +2,10 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import {
-  countDigits,
-  findGridConflicts,
-  formatDuration,
-} from "@/lib/sudoku";
+import { useRouter } from "next/navigation";
+import { countDigits, findGridConflicts } from "@/lib/sudoku";
+import { HEARTBEAT_INTERVAL_MS, formatDurationMs } from "@/lib/puzzles/timer";
+import { prefetchPuzzleData, setCachedPuzzle } from "@/lib/puzzles/client-cache";
 import type { PuzzlePhotoView } from "@/lib/proof/queries";
 import { PuzzlePhotoUploader } from "./PuzzlePhotoUploader";
 
@@ -16,7 +15,8 @@ interface SudokuPlayerProps {
   startingGrid: string;
   initialGrid: string;
   initialStatus: "not_started" | "in_progress" | "submitted";
-  initialSolvingSeconds: number;
+  initialAccumulatedMs: number;
+  initialSolvingMs: number;
   submittedCount: number;
   isBookOwner: boolean;
   amazonUrl: string;
@@ -26,24 +26,36 @@ interface SudokuPlayerProps {
 
 type SaveState = "idle" | "saving" | "saved" | "error";
 
+function createTabSessionId(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return `tab-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
 export function SudokuPlayer({
   puzzleNumber,
+  title,
   startingGrid,
   initialGrid,
   initialStatus,
-  initialSolvingSeconds,
+  initialAccumulatedMs,
+  initialSolvingMs,
   submittedCount,
   isBookOwner,
   amazonUrl,
   initialPhoto = null,
   resultsDeclared = false,
 }: SudokuPlayerProps) {
+  const router = useRouter();
   const [grid, setGrid] = useState<string>(initialGrid);
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
   const [status, setStatus] = useState<"not_started" | "in_progress" | "submitted">(
     initialStatus
   );
-  const [elapsedSeconds, setElapsedSeconds] = useState<number>(initialSolvingSeconds);
+  const [elapsedMs, setElapsedMs] = useState<number>(
+    initialStatus === "submitted" ? initialSolvingMs : initialAccumulatedMs
+  );
   const [saveState, setSaveState] = useState<SaveState>(
     initialStatus === "in_progress" ? "saved" : "idle"
   );
@@ -53,36 +65,238 @@ export function SudokuPlayer({
 
   const autosaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isDirtyRef = useRef(false);
+  const latestGridRef = useRef(initialGrid);
+  const statusRef = useRef(initialStatus);
+  const sessionIdRef = useRef<string>("");
+  const isVisibleRef = useRef(true);
+  const isActiveTabRef = useRef(true);
+
+  if (!sessionIdRef.current) {
+    sessionIdRef.current = createTabSessionId();
+  }
+
+  latestGridRef.current = grid;
+  statusRef.current = status;
 
   const conflicts = useMemo(() => findGridConflicts(grid), [grid]);
   const digitCounts = useMemo(() => countDigits(grid), [grid]);
   const isComplete = !grid.includes("0");
   const selectedDigit = selectedIdx !== null ? grid[selectedIdx] : "0";
 
-  // Live solving timer (stops once submitted)
+  const prevPuzzle = puzzleNumber > 1 ? puzzleNumber - 1 : null;
+  const nextPuzzle = puzzleNumber < 100 ? puzzleNumber + 1 : null;
+
+  // Keep player-safe cache fresh for current puzzle and prefetch neighbors in background
+  useEffect(() => {
+    setCachedPuzzle({
+      puzzleNumber,
+      title,
+      startingGrid,
+      currentGrid: grid,
+      status,
+      accumulatedMs: elapsedMs,
+      solvingTimeMs: elapsedMs,
+    });
+  }, [elapsedMs, grid, puzzleNumber, startingGrid, status, title]);
+
+  useEffect(() => {
+    if (prevPuzzle) {
+      router.prefetch(`/puzzles/${prevPuzzle}`);
+      prefetchPuzzleData(prevPuzzle);
+    }
+    if (nextPuzzle) {
+      router.prefetch(`/puzzles/${nextPuzzle}`);
+      prefetchPuzzleData(nextPuzzle);
+    }
+  }, [nextPuzzle, prevPuzzle, router]);
+
+  // Helper: fire beacon heartbeat (never sends client time)
+  const sendBeaconHeartbeat = useCallback(
+    (event: "pause" | "heartbeat") => {
+      if (statusRef.current === "submitted") return;
+      const url = `/api/puzzles/${puzzleNumber}/heartbeat`;
+      const payload = JSON.stringify({
+        sessionId: sessionIdRef.current,
+        event,
+      });
+      try {
+        if (typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
+          const blob = new Blob([payload], { type: "text/plain;charset=UTF-8" });
+          navigator.sendBeacon(url, blob);
+          return;
+        }
+      } catch {
+        // Fallback below
+      }
+      void fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+        keepalive: true,
+      }).catch(() => {});
+    },
+    [puzzleNumber]
+  );
+
+  // Helper: flush dirty autosave in background via sendBeacon so navigation never loses edits
+  const flushAutosaveBeacon = useCallback(() => {
+    if (statusRef.current === "submitted" || !isDirtyRef.current) return;
+    if (autosaveTimerRef.current) {
+      clearTimeout(autosaveTimerRef.current);
+      autosaveTimerRef.current = null;
+    }
+    const url = `/api/puzzles/${puzzleNumber}/save`;
+    const payload = JSON.stringify({
+      currentGrid: latestGridRef.current,
+      sessionId: sessionIdRef.current,
+    });
+    try {
+      if (typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
+        const blob = new Blob([payload], { type: "text/plain;charset=UTF-8" });
+        const queued = navigator.sendBeacon(url, blob);
+        if (queued) {
+          isDirtyRef.current = false;
+          return;
+        }
+      }
+    } catch {
+      // Fallback below
+    }
+    void fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: payload,
+      keepalive: true,
+    }).catch(() => {});
+  }, [puzzleNumber]);
+
+  // Server heartbeat request (strictly server-measured time)
+  const sendHeartbeat = useCallback(
+    async (event: "claim" | "heartbeat") => {
+      if (statusRef.current === "submitted") return;
+      try {
+        const res = await fetch(`/api/puzzles/${puzzleNumber}/heartbeat`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            sessionId: sessionIdRef.current,
+            event,
+          }),
+          cache: "no-store",
+        });
+        if (!res.ok) return;
+        const data = (await res.json()) as {
+          accepted?: boolean;
+          isFrozen?: boolean;
+          accumulatedMs?: number;
+          solvingTimeMs?: number;
+        };
+        if (data.isFrozen) {
+          statusRef.current = "submitted";
+          setStatus("submitted");
+          if (typeof data.solvingTimeMs === "number") {
+            setElapsedMs(data.solvingTimeMs);
+          }
+          return;
+        }
+        if (typeof data.accepted === "boolean") {
+          isActiveTabRef.current = data.accepted;
+        }
+        if (typeof data.accumulatedMs === "number") {
+          const serverMs = data.accumulatedMs;
+          // Correct display from server (always snap if server is ahead or when claiming/resuming)
+          setElapsedMs((prev) =>
+            event === "claim" || !data.accepted || serverMs > prev ? serverMs : prev
+          );
+        }
+      } catch {
+        // Silent; next heartbeat will resync
+      }
+    },
+    [puzzleNumber]
+  );
+
+  // Active timer lifecycle: claim on mount, heartbeat every 5s while visible, pause on hide/leave
   useEffect(() => {
     if (status === "submitted") return;
-    const interval = setInterval(() => {
-      setElapsedSeconds((s) => s + 1);
+
+    isVisibleRef.current =
+      typeof document === "undefined" || document.visibilityState === "visible";
+    if (isVisibleRef.current) {
+      void sendHeartbeat("claim");
+    }
+
+    const heartbeatTimer = setInterval(() => {
+      if (
+        statusRef.current !== "submitted" &&
+        document.visibilityState === "visible"
+      ) {
+        void sendHeartbeat("heartbeat");
+      }
+    }, HEARTBEAT_INTERVAL_MS);
+
+    const displayTickTimer = setInterval(() => {
+      if (
+        statusRef.current !== "submitted" &&
+        isVisibleRef.current &&
+        isActiveTabRef.current
+      ) {
+        setElapsedMs((ms) => ms + 1000);
+      }
     }, 1000);
-    return () => clearInterval(interval);
-  }, [status]);
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "hidden") {
+        isVisibleRef.current = false;
+        sendBeaconHeartbeat("pause");
+        flushAutosaveBeacon();
+      } else {
+        isVisibleRef.current = true;
+        isActiveTabRef.current = true;
+        void sendHeartbeat("claim");
+      }
+    };
+
+    const onPageHide = () => {
+      isVisibleRef.current = false;
+      sendBeaconHeartbeat("pause");
+      flushAutosaveBeacon();
+    };
+
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    window.addEventListener("pagehide", onPageHide);
+
+    return () => {
+      clearInterval(heartbeatTimer);
+      clearInterval(displayTickTimer);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("pagehide", onPageHide);
+      if (statusRef.current !== "submitted") {
+        sendBeaconHeartbeat("pause");
+        flushAutosaveBeacon();
+      }
+    };
+  }, [flushAutosaveBeacon, sendBeaconHeartbeat, sendHeartbeat, status]);
 
   const persistProgress = useCallback(
     async (gridToSave: string) => {
-      if (status === "submitted") return;
+      if (statusRef.current === "submitted") return;
       setSaveState("saving");
       setSaveError(null);
       try {
         const res = await fetch(`/api/puzzles/${puzzleNumber}/save`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ currentGrid: gridToSave }),
+          body: JSON.stringify({
+            currentGrid: gridToSave,
+            sessionId: sessionIdRef.current,
+          }),
         });
         const data = (await res.json()) as {
           ok?: boolean;
           error?: string;
-          solvingTimeSeconds?: number;
+          accumulatedMs?: number;
+          solvingTimeMs?: number;
         };
         if (!res.ok) {
           setSaveState("error");
@@ -91,15 +305,16 @@ export function SudokuPlayer({
         }
         isDirtyRef.current = false;
         setSaveState("saved");
-        if (typeof data.solvingTimeSeconds === "number") {
-          setElapsedSeconds((prev) => Math.max(prev, data.solvingTimeSeconds!));
+        // Always sync display with server-measured time (never trust browser time)
+        if (typeof data.accumulatedMs === "number") {
+          setElapsedMs(data.accumulatedMs);
         }
       } catch {
         setSaveState("error");
         setSaveError("Connection error while saving.");
       }
     },
-    [puzzleNumber, status]
+    [puzzleNumber]
   );
 
   const applyCellDigit = useCallback(
@@ -188,21 +403,25 @@ export function SudokuPlayer({
       const res = await fetch(`/api/puzzles/${puzzleNumber}/submit`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ currentGrid: grid }),
+        body: JSON.stringify({
+          currentGrid: grid,
+          sessionId: sessionIdRef.current,
+        }),
       });
       const data = (await res.json()) as {
         ok?: boolean;
         error?: string;
-        solvingTimeSeconds?: number;
+        solvingTimeMs?: number;
       };
       if (!res.ok) {
         setSubmitError(data.error || "Could not submit puzzle.");
         setSubmitting(false);
         return;
       }
-      if (typeof data.solvingTimeSeconds === "number") {
-        setElapsedSeconds(data.solvingTimeSeconds);
+      if (typeof data.solvingTimeMs === "number") {
+        setElapsedMs(data.solvingTimeMs);
       }
+      isDirtyRef.current = false;
       setStatus("submitted");
       setSaveState("saved");
     } catch {
@@ -218,15 +437,14 @@ export function SudokuPlayer({
       : submittedCount;
   const progressPct = Math.min(100, Math.round((displaySubmittedCount / 100) * 100));
 
-  const prevPuzzle = puzzleNumber > 1 ? puzzleNumber - 1 : null;
-  const nextPuzzle = puzzleNumber < 100 ? puzzleNumber + 1 : null;
-
   return (
     <div className="flex flex-col gap-gutter-lg">
-      {/* Top Back Link & Prev/Next Puzzle Navigation */}
+      {/* Top Back Link & Prev/Next Puzzle Navigation (never blocks on autosave) */}
       <div className="flex flex-wrap items-center justify-between gap-gutter-md">
         <Link
           href="/dashboard"
+          prefetch={true}
+          onClick={() => flushAutosaveBeacon()}
           className="inline-flex items-center gap-gutter-xs min-h-tap-target font-label text-label-lg text-primary hover:underline underline-offset-4"
         >
           <span className="material-symbols-outlined text-title-md" aria-hidden="true">
@@ -239,6 +457,11 @@ export function SudokuPlayer({
           {prevPuzzle ? (
             <Link
               href={`/puzzles/${prevPuzzle}`}
+              prefetch={true}
+              onClick={() => {
+                sendBeaconHeartbeat("pause");
+                flushAutosaveBeacon();
+              }}
               className="inline-flex items-center gap-gutter-xs min-h-tap-target px-gutter-md py-2 rounded-md bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface hover:bg-surface-container-low"
             >
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">
@@ -258,6 +481,11 @@ export function SudokuPlayer({
           {nextPuzzle ? (
             <Link
               href={`/puzzles/${nextPuzzle}`}
+              prefetch={true}
+              onClick={() => {
+                sendBeaconHeartbeat("pause");
+                flushAutosaveBeacon();
+              }}
               className="inline-flex items-center gap-gutter-xs min-h-tap-target px-gutter-md py-2 rounded-md bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface hover:bg-surface-container-low"
             >
               <span>Next</span>
@@ -300,7 +528,7 @@ export function SudokuPlayer({
                   : " for the $1 BILLION grand prize."}{" "}
                 Your solving time:{" "}
                 <span className="font-mono font-bold tabular-nums">
-                  {formatDuration(elapsedSeconds)}
+                  {formatDurationMs(elapsedMs)}
                 </span>
                 .
               </p>
@@ -380,12 +608,12 @@ export function SudokuPlayer({
                   </h1>
                   <span
                     className="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-surface-container-low border border-outline-variant font-mono text-mono-md text-primary tabular-nums"
-                    title="Solving time is recorded only for fastest-solver gifts, never for prizes."
+                    title="Active solving time is measured on the server only while this page is open and visible. It is used only for fastest-solver gifts, never for prizes."
                   >
                     <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
                       timer
                     </span>
-                    <span>Time: {formatDuration(elapsedSeconds)}</span>
+                    <span>Time: {formatDurationMs(elapsedMs)}</span>
                   </span>
                 </div>
                 <p className="font-body text-body-lg text-on-surface-variant">

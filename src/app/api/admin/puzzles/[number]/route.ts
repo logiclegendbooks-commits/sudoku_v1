@@ -28,7 +28,7 @@ export async function PUT(
   request: NextRequest,
   context: { params: Promise<{ number: string }> }
 ) {
-  const auth = await requireAdminApi();
+  const auth = await requireAdminApi(request);
   if (!auth.ok) return auth.response;
 
   // Hard lock: no edits allowed after results are declared

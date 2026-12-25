@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { requireAdminApi } from "@/lib/admin/session";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { getResultsDeclared } from "@/lib/settings/site-flags";
+import { SITE_CONFIG } from "@/config/site";
+import { evaluateTimingIntegrity } from "@/lib/puzzles/timer";
 import {
   BUCKET_PURCHASE_PROOFS,
   BUCKET_PUZZLE_PHOTOS,
@@ -43,7 +45,7 @@ export async function GET() {
     const rows = winnerRows || [];
     const userIds = Array.from(new Set(rows.map((w) => w.user_id as string)));
 
-    const [proofsRes, photosRes] = await Promise.all([
+    const [proofsRes, photosRes, subsRes] = await Promise.all([
       db
         .from("purchase_proofs")
         .select("user_id, order_id, duplicate_order_id_flag, screenshot_path, screenshot_mime, book_photo_path, book_photo_mime, status")
@@ -52,7 +54,36 @@ export async function GET() {
         .from("puzzle_photos")
         .select("user_id, puzzle_number, storage_path, mime_type")
         .in("user_id", userIds.length > 0 ? userIds : ["00000000-0000-0000-0000-000000000000"]),
+      db
+        .from("submissions")
+        .select("user_id, puzzle_number, status, solving_time_ms, solving_time_seconds, wall_clock_ms, heartbeat_count, ignored_gap_ms")
+        .in("user_id", userIds.length > 0 ? userIds : ["00000000-0000-0000-0000-000000000000"])
+        .eq("status", "submitted"),
     ]);
+
+    const subsByUser = new Map<string, Array<{
+      puzzle_number: number;
+      status: string;
+      solving_time_ms: number | null;
+      solving_time_seconds: number | null;
+      wall_clock_ms: number | null;
+      heartbeat_count: number | null;
+      ignored_gap_ms: number | null;
+    }>>();
+    for (const s of subsRes.data || []) {
+      const uid = s.user_id as string;
+      const list = subsByUser.get(uid) || [];
+      list.push(s as {
+        puzzle_number: number;
+        status: string;
+        solving_time_ms: number | null;
+        solving_time_seconds: number | null;
+        wall_clock_ms: number | null;
+        heartbeat_count: number | null;
+        ignored_gap_ms: number | null;
+      });
+      subsByUser.set(uid, list);
+    }
 
     const proofByUser = new Map((proofsRes.data || []).map((p) => [p.user_id as string, p]));
     const photosByUser = new Map<string, Array<{ puzzle_number: number; storage_path: string; mime_type: string }>>();
@@ -126,10 +157,41 @@ export async function GET() {
             signedUrl: puzzlePhotoMap.get(ph.storage_path) ?? null,
           }));
 
+        const userSubs = subsByUser.get(uid) || [];
+        const flaggedTimings = userSubs
+          .filter((s) => matchedSet.has(s.puzzle_number))
+          .map((s) => {
+            const solvingTimeMs =
+              typeof s.solving_time_ms === "number" && s.solving_time_ms > 0
+                ? s.solving_time_ms
+                : (s.solving_time_seconds ?? 0) * 1000;
+            const check = evaluateTimingIntegrity({
+              status: s.status,
+              solvingTimeMs,
+              wallClockMs: s.wall_clock_ms ?? null,
+              heartbeatCount: s.heartbeat_count ?? 0,
+              ignoredGapMs: s.ignored_gap_ms ?? 0,
+              minReasonableSolveMs: SITE_CONFIG.minReasonableSolveMs,
+              timingGapMinIgnoredMs: SITE_CONFIG.timingGapMinIgnoredMs,
+              timingGapRatioThreshold: SITE_CONFIG.timingGapRatioThreshold,
+            });
+            return {
+              puzzleNumber: s.puzzle_number,
+              solvingTimeMs,
+              wallClockMs: s.wall_clock_ms ?? null,
+              heartbeatCount: s.heartbeat_count ?? 0,
+              ignoredGapMs: s.ignored_gap_ms ?? 0,
+              flagged: check.flagged,
+              reasons: check.reasons,
+            };
+          })
+          .filter((t) => t.flagged);
+
         return {
           ...w,
           proof: proofView,
           puzzlePhotos: photoViews,
+          timingFlags: flaggedTimings,
         };
       })
     );

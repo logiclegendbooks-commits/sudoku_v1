@@ -2,8 +2,9 @@ import "server-only";
 import crypto from "crypto";
 import { cache } from "react";
 import { cookies } from "next/headers";
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { checkRateLimit } from "@/lib/rate-limit";
 import {
   ADMIN_SESSION_COOKIE,
   ADMIN_SESSION_TTL_HOURS,
@@ -112,26 +113,90 @@ export const getCurrentAdmin = cache(async (): Promise<AdminIdentity | null> => 
   };
 });
 
-export async function requireAdminApi(): Promise<
+/**
+ * Verifies Origin header on state-changing admin requests to prevent CSRF.
+ */
+export function verifyAdminSameOrigin(request: NextRequest): boolean {
+  const origin = request.headers.get("origin");
+  if (!origin) return true; // Non-browser/same-origin curl without Origin header
+  try {
+    const originHost = new URL(origin).host.toLowerCase();
+    const requestHost = (
+      request.headers.get("x-forwarded-host") ||
+      request.headers.get("host") ||
+      request.nextUrl.host
+    )
+      .split(",")[0]
+      .trim()
+      .toLowerCase();
+    return originHost === requestHost;
+  } catch {
+    return false;
+  }
+}
+
+export async function requireAdminApi(request?: NextRequest): Promise<
   | { ok: true; admin: AdminIdentity }
   | { ok: false; response: NextResponse }
 > {
+  const noIndexHeaders = {
+    "X-Robots-Tag": "noindex, nofollow, noarchive",
+    "Cache-Control": "no-store",
+  };
+
+  if (
+    request &&
+    ["POST", "PUT", "PATCH", "DELETE"].includes(request.method.toUpperCase()) &&
+    !verifyAdminSameOrigin(request)
+  ) {
+    return {
+      ok: false,
+      response: NextResponse.json(
+        { error: "Invalid request origin." },
+        { status: 403, headers: noIndexHeaders }
+      ),
+    };
+  }
+
   const identity = await getCurrentAdmin();
   if (!identity) {
     return {
       ok: false,
       response: NextResponse.json(
         { error: "Unauthorized" },
-        {
-          status: 401,
-          headers: {
-            "X-Robots-Tag": "noindex, nofollow, noarchive",
-            "Cache-Control": "no-store",
-          },
-        }
+        { status: 401, headers: noIndexHeaders }
       ),
     };
   }
+
+  try {
+    const rl = await checkRateLimit("adminAction", identity.email);
+    if (!rl.success) {
+      return {
+        ok: false,
+        response: NextResponse.json(
+          { error: "Too many admin requests. Please slow down." },
+          {
+            status: 429,
+            headers: {
+              ...noIndexHeaders,
+              "Retry-After": String(rl.retryAfterSec),
+            },
+          }
+        ),
+      };
+    }
+  } catch (err) {
+    console.error("[admin/session] Rate limiter error:", err);
+    return {
+      ok: false,
+      response: NextResponse.json(
+        { error: "Rate limiter is not configured." },
+        { status: 503, headers: noIndexHeaders }
+      ),
+    };
+  }
+
   return { ok: true, admin: identity };
 }
 

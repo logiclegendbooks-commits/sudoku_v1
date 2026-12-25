@@ -83,13 +83,25 @@ export async function getPlayerPuzzleDetail(userId: string, puzzleNumber: number
       .maybeSingle(),
     admin
       .from("submissions")
-      .select("current_grid, status, started_at, last_saved_at, submitted_at, solving_time_seconds")
+      .select(
+        "current_grid, status, started_at, first_started_at, last_saved_at, submitted_at, solving_time_seconds, solving_time_ms, accumulated_ms"
+      )
       .eq("user_id", userId)
       .eq("puzzle_number", puzzleNumber)
       .maybeSingle(),
   ]);
 
   if (!puzzle) return null;
+
+  const legacyMs = ((submission?.solving_time_seconds as number) ?? 0) * 1000;
+  const accumulatedMs =
+    typeof submission?.accumulated_ms === "number" && submission.accumulated_ms > 0
+      ? submission.accumulated_ms
+      : legacyMs;
+  const solvingTimeMs =
+    typeof submission?.solving_time_ms === "number" && submission.solving_time_ms > 0
+      ? submission.solving_time_ms
+      : accumulatedMs;
 
   return {
     puzzleNumber: puzzle.puzzle_number as number,
@@ -106,8 +118,11 @@ export async function getPlayerPuzzleDetail(userId: string, puzzleNumber: number
         ? ("in_progress" as const)
         : ("not_started" as const),
     startedAt: (submission?.started_at as string) ?? null,
+    firstStartedAt: (submission?.first_started_at as string) ?? (submission?.started_at as string) ?? null,
     lastSavedAt: (submission?.last_saved_at as string) ?? null,
     submittedAt: (submission?.submitted_at as string) ?? null,
-    solvingTimeSeconds: (submission?.solving_time_seconds as number) ?? 0,
+    solvingTimeSeconds: Math.floor(solvingTimeMs / 1000),
+    solvingTimeMs,
+    accumulatedMs,
   };
 }

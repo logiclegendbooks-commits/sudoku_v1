@@ -1,10 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { requireAdminApi } from "@/lib/admin/session";
-import { logAdminAction } from "@/lib/admin/audit";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { getResultsDeclared } from "@/lib/settings/site-flags";
-import { getClientIp } from "@/lib/auth/events";
 
 export const dynamic = "force-dynamic";
 
@@ -16,15 +13,8 @@ const schema = z.object({
 });
 
 export async function POST(request: NextRequest) {
-  const auth = await requireAdminApi();
+  const auth = await requireAdminApi(request);
   if (!auth.ok) return auth.response;
-
-  if (await getResultsDeclared()) {
-    return NextResponse.json(
-      { error: "Results have already been declared." },
-      { status: 409 }
-    );
-  }
 
   let body: unknown;
   try {
@@ -41,44 +31,41 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  // Atomic single-transaction declaration via Postgres RPC:
+  // Checks lock, not-already-declared, run exists, all 100 solutions entered,
+  // zero pending winners, sets results_declared=true, marks run declared, logs audit row.
   const db = createSupabaseAdminClient();
-  const { data: run } = await db
-    .from("result_runs")
-    .select("id, total_solutions_present")
-    .eq("id", parsed.data.runId)
-    .maybeSingle();
-
-  if (!run) {
-    return NextResponse.json({ error: "Match run not found." }, { status: 404 });
-  }
-
-  const nowIso = new Date().toISOString();
-
-  // Irreversible declaration: lock photos & mark run declared.
-  // Emails and player Results page are handled in a later phase.
-  await Promise.all([
-    db.from("site_settings").upsert(
-      [
-        { key: "results_declared", value: true },
-        { key: "results_declared_at", value: nowIso },
-        { key: "results_declared_by", value: auth.admin.email },
-      ],
-      { onConflict: "key" }
-    ),
-    db
-      .from("result_runs")
-      .update({ status: "declared" })
-      .eq("id", run.id),
-  ]);
-
-  await logAdminAction({
-    adminEmail: auth.admin.email,
-    action: "results_declared",
-    targetType: "result_run",
-    targetId: run.id as string,
-    details: { declaredAt: nowIso, note: "Irreversible declaration; photos locked" },
-    ip: getClientIp(request),
+  const { data, error } = await db.rpc("declare_contest_results", {
+    p_run_id: parsed.data.runId,
+    p_admin_email: auth.admin.email,
   });
 
-  return NextResponse.json({ ok: true, declaredAt: nowIso });
+  if (error) {
+    const msg = error.message || "Could not declare results.";
+    if (msg.includes("ALREADY_DECLARED")) {
+      return NextResponse.json(
+        { error: "Results have already been declared." },
+        { status: 409 }
+      );
+    }
+    if (msg.includes("RUN_NOT_FOUND")) {
+      return NextResponse.json({ error: "Match run not found." }, { status: 404 });
+    }
+    if (msg.includes("INCOMPLETE_SOLUTIONS") || msg.includes("PENDING_WINNERS")) {
+      return NextResponse.json(
+        { error: msg.replace(/^[A-Z_]+:\s*/, "") },
+        { status: 400 }
+      );
+    }
+    console.error("[admin/results/declare] RPC error:", error);
+    return NextResponse.json(
+      { error: "Could not declare results." },
+      { status: 500 }
+    );
+  }
+
+  return NextResponse.json({
+    ok: true,
+    declaredAt: (data as { declaredAt?: string } | null)?.declaredAt || new Date().toISOString(),
+  });
 }

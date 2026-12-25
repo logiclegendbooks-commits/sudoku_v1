@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import { formatDuration } from "@/lib/sudoku";
+import { formatDurationMs } from "@/lib/puzzles/timer";
 
 interface AdminSubmissionRow {
   id: string;
@@ -13,6 +13,14 @@ interface AdminSubmissionRow {
   puzzleNumber: number;
   status: string;
   solvingTimeSeconds: number;
+  solvingTimeMs: number;
+  wallClockMs: number | null;
+  heartbeatCount: number;
+  ignoredGapMs: number;
+  timingCheck: {
+    flagged: boolean;
+    reasons: string[];
+  };
   submittedAt: string | null;
   updatedAt: string | null;
 }
@@ -100,6 +108,7 @@ export function SubmissionsClient() {
                 <th className="p-3 font-bold">Puzzle</th>
                 <th className="p-3 font-bold">Status</th>
                 <th className="p-3 font-bold">Solving time</th>
+                <th className="p-3 font-bold">Timing check</th>
                 <th className="p-3 font-bold">Submitted</th>
               </tr>
             </thead>
@@ -119,7 +128,24 @@ export function SubmissionsClient() {
                   <td className="p-3 capitalize">{r.role.replace("_", " ")}</td>
                   <td className="p-3 font-mono font-bold">#{r.puzzleNumber}</td>
                   <td className="p-3 capitalize">{r.status.replace("_", " ")}</td>
-                  <td className="p-3 font-mono">{formatDuration(r.solvingTimeSeconds)}</td>
+                  <td className="p-3 font-mono text-xs">
+                    <div className="font-bold">{formatDurationMs(r.solvingTimeMs)} active</div>
+                    <div className="text-outline">
+                      Wall: {r.wallClockMs !== null ? formatDurationMs(r.wallClockMs) : "—"} · HB: {r.heartbeatCount} · Gaps: {formatDurationMs(r.ignoredGapMs)}
+                    </div>
+                  </td>
+                  <td className="p-3 text-xs">
+                    {r.timingCheck?.flagged ? (
+                      <span
+                        title={r.timingCheck.reasons.join(" | ")}
+                        className="inline-flex items-center px-2 py-0.5 rounded-full bg-gold-container text-on-gold-container font-bold"
+                      >
+                        Timing check
+                      </span>
+                    ) : (
+                      <span className="text-outline">OK</span>
+                    )}
+                  </td>
                   <td className="p-3 text-xs text-outline">
                     {r.submittedAt ? new Date(r.submittedAt).toLocaleString() : "—"}
                   </td>
@@ -160,7 +186,10 @@ export function SubmissionsClient() {
                 >
                   <div className="font-bold">#{p.puzzleNumber}</div>
                   <div>{p.status}</div>
-                  <div>{formatDuration(p.solvingTimeSeconds)}</div>
+                  <div>{formatDurationMs(p.solvingTimeMs)}</div>
+                  {p.timingCheck?.flagged && (
+                    <div className="text-gold font-bold">Timing check</div>
+                  )}
                 </div>
               ))}
             </div>

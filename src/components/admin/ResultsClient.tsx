@@ -24,6 +24,14 @@ interface WinnerRow {
     bookPhotoUrl: string | null;
   } | null;
   puzzlePhotos: Array<{ puzzleNumber: number; signedUrl: string | null }>;
+  timingFlags?: Array<{
+    puzzleNumber: number;
+    solvingTimeMs: number;
+    wallClockMs: number | null;
+    heartbeatCount: number;
+    ignoredGapMs: number;
+    reasons: string[];
+  }>;
 }
 
 interface ResultsPayload {
@@ -219,6 +227,7 @@ export function ResultsClient() {
                 <th className="p-3 font-bold">Winner</th>
                 <th className="p-3 font-bold">Role</th>
                 <th className="p-3 font-bold">Matched</th>
+                <th className="p-3 font-bold">Timing check</th>
                 <th className="p-3 font-bold">Prize total</th>
                 <th className="p-3 font-bold">Status</th>
                 <th className="p-3 font-bold">Actions</th>
@@ -233,6 +242,18 @@ export function ResultsClient() {
                   </td>
                   <td className="p-3 capitalize">{w.role_at_match.replace("_", " ")}</td>
                   <td className="p-3 font-mono">{w.matched_count} puzzles</td>
+                  <td className="p-3 text-xs">
+                    {w.timingFlags && w.timingFlags.length > 0 ? (
+                      <span
+                        title={w.timingFlags.flatMap((t) => t.reasons).join(" | ")}
+                        className="inline-flex items-center px-2 py-0.5 rounded-full bg-gold-container text-on-gold-container font-bold"
+                      >
+                        {w.timingFlags.length} flagged
+                      </span>
+                    ) : (
+                      <span className="text-outline">OK</span>
+                    )}
+                  </td>
                   <td className="p-3 font-mono font-bold text-gold">
                     ${w.total_prize_usd.toLocaleString()}
                   </td>
@@ -334,6 +355,21 @@ export function ResultsClient() {
               </div>
             ) : (
               <p className="text-sm text-outline">No proof of purchase on record (free player).</p>
+            )}
+
+            {selectedWinner.timingFlags && selectedWinner.timingFlags.length > 0 && (
+              <div className="rounded-md bg-gold-container/50 border border-accent p-3 text-xs">
+                <p className="font-bold text-on-gold-container mb-1">
+                  Timing check (flag only — does not block or disqualify)
+                </p>
+                <ul className="list-disc pl-4 space-y-0.5 text-on-gold-container">
+                  {selectedWinner.timingFlags.map((tf) => (
+                    <li key={tf.puzzleNumber}>
+                      <strong>Puzzle #{tf.puzzleNumber}:</strong> {tf.reasons.join("; ")}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
 
             <div>

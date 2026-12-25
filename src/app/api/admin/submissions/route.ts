@@ -1,11 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { requireAdminApi } from "@/lib/admin/session";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { SITE_CONFIG } from "@/config/site";
+import { evaluateTimingIntegrity } from "@/lib/puzzles/timer";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(request: NextRequest) {
-  const auth = await requireAdminApi();
+  const auth = await requireAdminApi(request);
   if (!auth.ok) return auth.response;
 
   const q = (request.nextUrl.searchParams.get("q") || "").trim().toLowerCase();
@@ -15,7 +17,9 @@ export async function GET(request: NextRequest) {
   const db = createSupabaseAdminClient();
   let query = db
     .from("submissions")
-    .select("id, user_id, puzzle_number, status, solving_time_seconds, submitted_at, updated_at")
+    .select(
+      "id, user_id, puzzle_number, status, solving_time_seconds, solving_time_ms, wall_clock_ms, heartbeat_count, ignored_gap_ms, submitted_at, updated_at"
+    )
     .order("updated_at", { ascending: false })
     .limit(500);
 
@@ -40,6 +44,26 @@ export async function GET(request: NextRequest) {
   const items = subs
     .map((s) => {
       const p = profileMap.get(s.user_id as string);
+      const solvingTimeMs =
+        typeof s.solving_time_ms === "number" && s.solving_time_ms > 0
+          ? s.solving_time_ms
+          : ((s.solving_time_seconds as number) ?? 0) * 1000;
+      const wallClockMs =
+        typeof s.wall_clock_ms === "number" ? s.wall_clock_ms : null;
+      const heartbeatCount = (s.heartbeat_count as number) ?? 0;
+      const ignoredGapMs = (s.ignored_gap_ms as number) ?? 0;
+
+      const timingCheck = evaluateTimingIntegrity({
+        status: s.status as string,
+        solvingTimeMs,
+        wallClockMs,
+        heartbeatCount,
+        ignoredGapMs,
+        minReasonableSolveMs: SITE_CONFIG.minReasonableSolveMs,
+        timingGapMinIgnoredMs: SITE_CONFIG.timingGapMinIgnoredMs,
+        timingGapRatioThreshold: SITE_CONFIG.timingGapRatioThreshold,
+      });
+
       return {
         id: s.id,
         userId: s.user_id,
@@ -49,7 +73,12 @@ export async function GET(request: NextRequest) {
         countryCode: (p?.country_code as string) || "",
         puzzleNumber: s.puzzle_number as number,
         status: s.status as string,
-        solvingTimeSeconds: (s.solving_time_seconds as number) || 0,
+        solvingTimeSeconds: Math.floor(solvingTimeMs / 1000),
+        solvingTimeMs,
+        wallClockMs,
+        heartbeatCount,
+        ignoredGapMs,
+        timingCheck,
         submittedAt: (s.submitted_at as string) || null,
         updatedAt: (s.updated_at as string) || null,
       };

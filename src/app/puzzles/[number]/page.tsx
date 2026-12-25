@@ -80,7 +80,8 @@ export default async function PuzzleDetailPage({
           startingGrid={detail.startingGrid}
           initialGrid={detail.currentGrid}
           initialStatus={detail.status}
-          initialSolvingSeconds={detail.solvingTimeSeconds}
+          initialAccumulatedMs={detail.accumulatedMs}
+          initialSolvingMs={detail.solvingTimeMs}
           submittedCount={submittedCount}
           isBookOwner={isBookOwner}
           amazonUrl={amazonUrl}

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 interface GoogleAuthButtonProps {
   countryCode?: string;
@@ -19,6 +18,7 @@ export function GoogleAuthButton({
     setLoading(true);
     setError(null);
     try {
+      const { createSupabaseBrowserClient } = await import("@/lib/supabase/client");
       const supabase = createSupabaseBrowserClient();
       const callbackUrl = new URL("/api/auth/callback", window.location.origin);
       callbackUrl.searchParams.set("next", nextPath);

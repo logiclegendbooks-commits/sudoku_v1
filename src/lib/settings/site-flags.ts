@@ -1,7 +1,8 @@
 import "server-only";
+import { cache } from "react";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
-export async function getResultsDeclared(): Promise<boolean> {
+export const getResultsDeclared = cache(async (): Promise<boolean> => {
   try {
     const admin = createSupabaseAdminClient();
     const { data } = await admin
@@ -14,4 +15,4 @@ export async function getResultsDeclared(): Promise<boolean> {
   } catch {
     return false;
   }
-}
+});

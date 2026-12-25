@@ -43,11 +43,26 @@ export async function POST(
   }
 
   const admin = createSupabaseAdminClient();
-  const { data: puzzle } = await admin
-    .from("puzzles")
-    .select("puzzle_number, starting_grid, closes_at")
-    .eq("puzzle_number", puzzleNumber)
-    .maybeSingle();
+  const [{ data: puzzle }, { data: existing }, { data: official }] =
+    await Promise.all([
+      admin
+        .from("puzzles")
+        .select("puzzle_number, starting_grid, closes_at")
+        .eq("puzzle_number", puzzleNumber)
+        .maybeSingle(),
+      admin
+        .from("submissions")
+        .select("id, status, started_at, solving_time_seconds")
+        .eq("user_id", profile.id)
+        .eq("puzzle_number", puzzleNumber)
+        .maybeSingle(),
+      // Server-only check against official_solutions (NEVER returned to the player!)
+      admin
+        .from("official_solutions")
+        .select("solution_grid")
+        .eq("puzzle_number", puzzleNumber)
+        .maybeSingle(),
+    ]);
 
   if (!puzzle) {
     return NextResponse.json({ error: "Puzzle not available yet." }, { status: 404 });
@@ -73,26 +88,12 @@ export async function POST(
     );
   }
 
-  const { data: existing } = await admin
-    .from("submissions")
-    .select("id, status, started_at, solving_time_seconds")
-    .eq("user_id", profile.id)
-    .eq("puzzle_number", puzzleNumber)
-    .maybeSingle();
-
   if (existing?.status === "submitted") {
     return NextResponse.json(
       { error: "This puzzle has already been submitted." },
       { status: 409 }
     );
   }
-
-  // Server-only check against official_solutions (NEVER returned to the player!)
-  const { data: official } = await admin
-    .from("official_solutions")
-    .select("solution_grid")
-    .eq("puzzle_number", puzzleNumber)
-    .maybeSingle();
 
   const isExactMatch = official?.solution_grid
     ? parsed.data.currentGrid === official.solution_grid

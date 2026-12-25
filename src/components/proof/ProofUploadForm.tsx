@@ -32,22 +32,30 @@ export function ProofUploadForm({ initialProof }: ProofUploadFormProps) {
   const [screenshotFile, setScreenshotFile] = useState<File | null>(null);
   const [bookPhotoFile, setBookPhotoFile] = useState<File | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState<number>(0);
+  const [uploadStage, setUploadStage] = useState<string>("");
   const [error, setError] = useState<string | null>(null);
 
   const isRejected = proof?.status === "rejected";
   const rejectedPart = isRejected ? proof?.rejectedPart : null;
 
-  async function uploadToSignedUrl(signedUrl: string, file: File) {
-    const putRes = await fetch(signedUrl, {
-      method: "PUT",
-      headers: {
-        "Content-Type": file.type || "application/octet-stream",
-      },
-      body: file,
+  function uploadToSignedUrl(signedUrl: string, file: File, onProgress: (pct: number) => void): Promise<void> {
+    return new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open("PUT", signedUrl, true);
+      xhr.setRequestHeader("Content-Type", file.type || "application/octet-stream");
+      xhr.upload.onprogress = (evt) => {
+        if (evt.lengthComputable && evt.total > 0) {
+          onProgress(Math.round((evt.loaded / evt.total) * 100));
+        }
+      };
+      xhr.onload = () => {
+        if (xhr.status >= 200 && xhr.status < 300) resolve();
+        else reject(new Error("Could not upload file to storage. Please try again."));
+      };
+      xhr.onerror = () => reject(new Error("Network error while uploading file."));
+      xhr.send(file);
     });
-    if (!putRes.ok) {
-      throw new Error("Could not upload file to storage. Please try again.");
-    }
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -112,6 +120,8 @@ export function ProofUploadForm({ initialProof }: ProofUploadFormProps) {
     }
 
     setSubmitting(true);
+    setUploadProgress(0);
+    setUploadStage("Preparing upload...");
     try {
       // Step 1: Request one-time signed upload URLs from the server
       if (urlRequestPayload.orderScreenshot || urlRequestPayload.bookPhoto) {
@@ -128,23 +138,39 @@ export function ProofUploadForm({ initialProof }: ProofUploadFormProps) {
         if (!urlRes.ok) {
           setError(urlData.error || "Could not prepare upload. Please check file type and size.");
           setSubmitting(false);
+          setUploadStage("");
           return;
         }
 
-        // Step 2: Upload directly to private Supabase Storage
+        const totalFiles =
+          (urlData.orderScreenshot && screenshotFile ? 1 : 0) +
+          (urlData.bookPhoto && bookPhotoFile ? 1 : 0);
+        let completedFiles = 0;
+
+        // Step 2: Upload directly to private Supabase Storage with progress
         if (urlData.orderScreenshot && screenshotFile) {
-          await uploadToSignedUrl(urlData.orderScreenshot.signedUrl, screenshotFile);
+          setUploadStage("Uploading order screenshot...");
+          await uploadToSignedUrl(urlData.orderScreenshot.signedUrl, screenshotFile, (pct) => {
+            setUploadProgress(Math.round(((completedFiles * 100) + pct) / totalFiles));
+          });
+          completedFiles += 1;
           confirmPayload.screenshotPath = urlData.orderScreenshot.path;
           confirmPayload.screenshotDeclaredMime = screenshotFile.type;
         }
         if (urlData.bookPhoto && bookPhotoFile) {
-          await uploadToSignedUrl(urlData.bookPhoto.signedUrl, bookPhotoFile);
+          setUploadStage("Uploading book photo...");
+          await uploadToSignedUrl(urlData.bookPhoto.signedUrl, bookPhotoFile, (pct) => {
+            setUploadProgress(Math.round(((completedFiles * 100) + pct) / totalFiles));
+          });
+          completedFiles += 1;
           confirmPayload.bookPhotoPath = urlData.bookPhoto.path;
           confirmPayload.bookPhotoDeclaredMime = bookPhotoFile.type;
         }
       }
 
       // Step 3: Ask the server to verify stored bytes (magic bytes + size) and save DB row
+      setUploadProgress(100);
+      setUploadStage("Verifying uploaded files...");
       const res = await fetch("/api/proof", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -158,6 +184,7 @@ export function ProofUploadForm({ initialProof }: ProofUploadFormProps) {
       if (!res.ok) {
         setError(data.error || "Could not upload your proof. Please try again.");
         setSubmitting(false);
+        setUploadStage("");
         return;
       }
 
@@ -175,6 +202,7 @@ export function ProofUploadForm({ initialProof }: ProofUploadFormProps) {
       );
     } finally {
       setSubmitting(false);
+      setUploadStage("");
     }
   }
 
@@ -416,6 +444,27 @@ export function ProofUploadForm({ initialProof }: ProofUploadFormProps) {
             </p>
           )}
         </div>
+
+        {submitting && (
+          <div className="flex flex-col gap-1" role="status">
+            <div className="flex items-center justify-between text-xs font-mono text-on-surface-variant">
+              <span>{uploadStage || "Uploading..."}</span>
+              <span>{uploadProgress}%</span>
+            </div>
+            <div
+              className="w-full h-2 rounded-full bg-surface-container overflow-hidden"
+              role="progressbar"
+              aria-valuenow={uploadProgress}
+              aria-valuemin={0}
+              aria-valuemax={100}
+            >
+              <div
+                className="h-full bg-primary rounded-full transition-all duration-150"
+                style={{ width: `${uploadProgress}%` }}
+              />
+            </div>
+          </div>
+        )}
 
         <button
           type="submit"

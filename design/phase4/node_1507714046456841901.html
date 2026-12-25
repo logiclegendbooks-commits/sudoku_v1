@@ -1,0 +1,287 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results, Match done — Billionaire by Sudoku Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="875608d84e617c89===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#14244B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1F2F56',
+        'on-primary-container': '#EEF0FF',
+        'secondary': '#795900',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FEC647',
+        'on-secondary-container': '#261900',
+        'accent': '#F6BE39',
+        'on-accent': '#14244B',
+        'gold': '#795900',
+        'on-gold': '#FFFFFF',
+        'gold-container': '#FFDFA0',
+        'on-gold-container': '#261A00',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFCA',
+        'on-success-container': '#00210A',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'background': '#FCF9F3',
+        'on-background': '#081940',
+        'surface': '#FCF9F3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F6F3ED',
+        'surface-container': '#F0EEE8',
+        'surface-container-high': '#EBE8E2',
+        'on-surface': '#081940',
+        'on-surface-variant': '#37456E',
+        'outline': '#5F5E5A',
+        'outline-variant': '#D5D1C8',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-lg': '64px',
+        'tap-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&amp;family=PT+Sans:wght@400;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Shared Admin Header -->
+  <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <a href="../admin-dashboard-desktop/AdminDashboardDesktop.html" class="flex items-center gap-gutter-sm min-h-tap-target rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="w-9 h-9 rounded-sm bg-primary text-accent flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">grid_on</span>
+          </span>
+          <span class="font-headline text-title-md text-primary whitespace-nowrap" data-design-text-token="title-md">Billionaire <span class="font-body font-normal text-on-surface-variant">by Sudoku</span></span>
+        </a>
+        <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-gold-container text-on-gold-container font-label text-label-md font-bold" data-design-text-token="label-md">Admin</span>
+      </div>
+
+      <nav aria-label="Admin navigation" class="flex items-center gap-gutter-xs">
+        <a href="../admin-dashboard-desktop/AdminDashboardDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-md rounded-sm font-body text-body-md text-on-surface-variant hover:text-primary hover:bg-surface-container-low whitespace-nowrap transition-colors duration-state-change" data-design-text-token="body-md">Overview</a>
+        <a href="../admin-proof-review-desktop/AdminProofReviewDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-md rounded-sm font-body text-body-md text-on-surface-variant hover:text-primary hover:bg-surface-container-low whitespace-nowrap transition-colors duration-state-change" data-design-text-token="body-md">Proof review</a>
+        <a href="../admin-puzzle-setup-desktop/AdminPuzzleSetupDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-md rounded-sm font-body text-body-md text-on-surface-variant hover:text-primary hover:bg-surface-container-low whitespace-nowrap transition-colors duration-state-change" data-design-text-token="body-md">Puzzles</a>
+        <a href="../admin-submissions-desktop/AdminSubmissionsDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-md rounded-sm font-body text-body-md text-on-surface-variant hover:text-primary hover:bg-surface-container-low whitespace-nowrap transition-colors duration-state-change" data-design-text-token="body-md">Submissions</a>
+        <a href="../admin-results-desktop/AdminResultsDesktop.html" aria-current="page" class="inline-flex items-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Results</a>
+      </nav>
+
+      <div class="flex items-center shrink-0">
+        <a href="../admin-login-desktop/AdminLoginDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest font-label text-label-lg text-on-surface hover:bg-surface-container-low whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-lg">Log out</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-7xl mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-md">
+
+    <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+      <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Results</h1>
+    </div>
+
+    <!-- Step-by-step Card -->
+    <section aria-label="Results workflow steps" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-sm text-on-surface border-b border-outline-variant pb-gutter-sm" data-design-text-token="headline-sm">Publish workflow</h2>
+
+      <div class="grid grid-cols-3 gap-gutter-md items-stretch">
+        <!-- Step 1 -->
+        <article class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md font-bold text-on-surface-variant" data-design-text-token="label-md">Step 1</span>
+              <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md font-bold">Done</span>
+            </div>
+            <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Check the official solutions</h3>
+            <p class="font-mono text-body-md tabular-nums text-on-surface-variant" data-design-text-token="body-md">100 of 100 entered</p>
+          </div>
+          <a href="../admin-puzzle-setup-desktop/AdminPuzzleSetupDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-primary text-primary bg-surface-container-lowest font-label text-label-lg hover:bg-surface-container-low">Review puzzles</a>
+        </article>
+
+        <!-- Step 2 -->
+        <article class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md font-bold text-on-surface-variant" data-design-text-token="label-md">Step 2</span>
+              <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md font-bold">Done</span>
+            </div>
+            <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Run the match</h3>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Match complete across all 100 puzzles.</p>
+          </div>
+          <a href="../admin-results-match-done-desktop/AdminResultsMatchDoneDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md py-2.5 rounded-sm border border-primary text-primary bg-surface-container-lowest font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Run match</span>
+          </a>
+        </article>
+
+        <!-- Step 3 -->
+        <article class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md font-bold text-on-surface-variant" data-design-text-token="label-md">Step 3</span>
+              <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-gold-container text-on-gold-container font-label text-label-md font-bold">Ready</span>
+            </div>
+            <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Declare results</h3>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Review winners below, then declare results.</p>
+          </div>
+          <a href="../admin-results-confirm-declare-desktop/AdminResultsConfirmDeclareDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md py-2.5 rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Declare results</span>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Match Summary Cards -->
+    <section aria-label="Match summary" class="grid grid-cols-3 gap-gutter-md items-stretch">
+      <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs h-full">
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Players with all 100 matched</p>
+        <p class="font-mono text-headline-md tabular-nums text-on-surface" data-design-text-token="headline-md">0 <span class="font-body text-body-md text-outline font-normal">(sample)</span></p>
+      </article>
+
+      <article class="bg-gold-container/30 border-2 border-accent rounded-md p-gutter-lg flex flex-col gap-gutter-xs h-full">
+        <p class="font-label text-label-lg text-on-gold-container" data-design-text-token="label-lg">Book owners with at least one matched puzzle</p>
+        <p class="font-mono text-headline-md tabular-nums text-on-gold-container" data-design-text-token="headline-md">41 <span class="font-body text-body-md text-on-gold-container/80 font-normal">(sample)</span></p>
+      </article>
+
+      <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs h-full">
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Total puzzles matched</p>
+        <p class="font-mono text-headline-md tabular-nums text-on-surface" data-design-text-token="headline-md">187 <span class="font-body text-body-md text-outline font-normal">(sample)</span></p>
+      </article>
+    </section>
+
+    <!-- Winners Table -->
+    <section class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+      <div class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between">
+        <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Winners</h2>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-surface-container-low border-b border-outline-variant">
+              <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md font-bold text-on-surface">Player</th>
+              <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-md font-bold text-on-surface">Email</th>
+              <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-md font-bold text-on-surface">Matched puzzles</th>
+              <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-md font-bold text-on-surface">Prize amount</th>
+              <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-md font-bold text-on-surface">Status</th>
+              <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md font-bold text-on-surface text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant">
+            <tr class="hover:bg-surface-container-low">
+              <td class="px-gutter-md py-gutter-sm font-label text-label-md font-bold text-on-surface">Sofia Rossi</td>
+              <td class="px-gutter-sm py-gutter-sm font-body text-body-md text-on-surface-variant">sofia.rossi@email.com</td>
+              <td class="px-gutter-sm py-gutter-sm font-mono text-body-md tabular-nums text-on-surface">12</td>
+              <td class="px-gutter-sm py-gutter-sm font-mono text-label-lg tabular-nums text-gold font-bold">$12,000</td>
+              <td class="px-gutter-sm py-gutter-sm">
+                <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-surface-container text-on-surface font-label text-label-md font-bold">Not verified</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm text-right">
+                <a href="../admin-results-verify-winner-desktop/AdminResultsVerifyWinnerDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container">Verify</a>
+              </td>
+            </tr>
+
+            <tr class="hover:bg-surface-container-low">
+              <td class="px-gutter-md py-gutter-sm font-label text-label-md font-bold text-on-surface">Rahul Sharma</td>
+              <td class="px-gutter-sm py-gutter-sm font-body text-body-md text-on-surface-variant">rahul@email.com</td>
+              <td class="px-gutter-sm py-gutter-sm font-mono text-body-md tabular-nums text-on-surface">7</td>
+              <td class="px-gutter-sm py-gutter-sm font-mono text-label-lg tabular-nums text-gold font-bold">$7,000</td>
+              <td class="px-gutter-sm py-gutter-sm">
+                <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md font-bold">Verified</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm text-right">
+                <a href="../admin-results-verify-winner-desktop/AdminResultsVerifyWinnerDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-primary text-primary bg-surface-container-lowest font-label text-label-lg hover:bg-surface-container-low">Verify</a>
+              </td>
+            </tr>
+
+            <tr class="hover:bg-surface-container-low">
+              <td class="px-gutter-md py-gutter-sm font-label text-label-md font-bold text-on-surface">Daniel Kim</td>
+              <td class="px-gutter-sm py-gutter-sm font-body text-body-md text-on-surface-variant">daniel.k@email.com</td>
+              <td class="px-gutter-sm py-gutter-sm font-mono text-body-md tabular-nums text-on-surface">5</td>
+              <td class="px-gutter-sm py-gutter-sm font-mono text-label-lg tabular-nums text-gold font-bold">$5,000</td>
+              <td class="px-gutter-sm py-gutter-sm">
+                <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-md font-bold">Flagged</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm text-right">
+                <a href="../admin-results-verify-winner-desktop/AdminResultsVerifyWinnerDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-primary text-primary bg-surface-container-lowest font-label text-label-lg hover:bg-surface-container-low">Verify</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Simple Admin Footer -->
+  <footer class="bg-surface-container-lowest border-t border-outline-variant mt-auto">
+    <div class="max-w-6xl mx-auto px-gutter-xl py-gutter-md">
+      <p class="font-body text-body-md text-outline" data-design-text-token="body-md">
+        Billionaire by Sudoku Admin
+      </p>
+    </div>
+  </footer>
+
+
+</body></html>

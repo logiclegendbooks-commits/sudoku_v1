@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { getAmazonUrl, SITE_CONFIG } from "@/config/site";
 import { WIDGET_COPY } from "@/content/legal/widget-copy";
@@ -112,9 +113,13 @@ export default function LandingPage() {
                 </div>
 
                 <div className="rounded-sm overflow-hidden border border-outline-variant bg-surface-container-low">
-                  <img
+                  <Image
                     src="/images/billionaire_book_cover.jpg"
                     alt="Official Billionaire by Sudoku 100-puzzle paperback book"
+                    width={640}
+                    height={640}
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 420px"
                     className="w-full h-80 object-cover"
                   />
                 </div>
@@ -347,9 +352,12 @@ export default function LandingPage() {
         >
           <div className="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg md:p-gutter-xl shadow-sm grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center">
             <div className="md:col-span-5">
-              <img
+              <Image
                 src="/images/billionaire_book_cover.jpg"
                 alt="Official Billionaire by Sudoku 100-puzzle paperback book"
+                width={640}
+                height={640}
+                sizes="(max-width: 768px) 100vw, 420px"
                 className="w-full h-80 object-cover rounded-sm border border-outline-variant"
               />
             </div>

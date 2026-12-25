@@ -106,6 +106,36 @@ export async function createSafeSignedUrl(params: {
   return data.signedUrl;
 }
 
+/**
+ * Batch-creates short-lived signed URLs for multiple non-PDF image objects
+ * in a single Supabase Storage request (PDFs must use createSafeSignedUrl with forceDownload).
+ */
+export async function createSafeSignedUrls(
+  bucket: string,
+  paths: string[]
+): Promise<Map<string, string>> {
+  const result = new Map<string, string>();
+  const uniquePaths = Array.from(new Set(paths.filter(Boolean)));
+  if (uniquePaths.length === 0) return result;
+
+  const admin = createSupabaseAdminClient();
+  const { data, error } = await admin.storage
+    .from(bucket)
+    .createSignedUrls(uniquePaths, SIGNED_URL_TTL_SECONDS);
+
+  if (error || !data) {
+    console.error(`[storage] Batch signed URL error (${bucket}):`, error);
+    return result;
+  }
+
+  for (const item of data) {
+    if (item.path && item.signedUrl && !item.error) {
+      result.set(item.path, item.signedUrl);
+    }
+  }
+  return result;
+}
+
 export async function removeStorageFiles(
   bucket: string,
   paths: string[]

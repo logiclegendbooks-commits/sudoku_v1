@@ -1,0 +1,263 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Sign In — Billionaire by Sudoku Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="875608d84e617c89===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#14244B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1F2F56',
+        'on-primary-container': '#EEF0FF',
+        'secondary': '#795900',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FEC647',
+        'on-secondary-container': '#261900',
+        'accent': '#F6BE39',
+        'on-accent': '#14244B',
+        'gold': '#795900',
+        'on-gold': '#FFFFFF',
+        'gold-container': '#FFDFA0',
+        'on-gold-container': '#261A00',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFCA',
+        'on-success-container': '#00210A',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'background': '#FCF9F3',
+        'on-background': '#081940',
+        'surface': '#FCF9F3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F6F3ED',
+        'surface-container': '#F0EEE8',
+        'surface-container-high': '#EBE8E2',
+        'on-surface': '#081940',
+        'on-surface-variant': '#37456E',
+        'outline': '#5F5E5A',
+        'outline-variant': '#D5D1C8',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-lg': '64px',
+        'tap-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&amp;family=PT+Sans:wght@400;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <main class="flex-1 flex items-center justify-center px-gutter-xl py-section-lg">
+    <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full max-w-lg bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+      <!-- Logo + Admin Badge + Heading -->
+      <header class="flex flex-col items-center gap-gutter-md text-center">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-10 h-10 rounded-sm bg-primary text-accent flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">grid_on</span>
+          </span>
+          <span class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">Billionaire <span class="font-body font-normal text-on-surface-variant">by Sudoku</span></span>
+          <span class="inline-flex items-center px-gutter-sm py-1 rounded-full bg-gold-container text-on-gold-container font-label text-label-md font-bold" data-design-text-token="label-md">Admin</span>
+        </div>
+
+        <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Admin sign in</h1>
+      </header>
+
+      <!-- State 1: Email Step -->
+      <form id="email-step-form" class="flex flex-col gap-gutter-md" onsubmit="return false;">
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Admin email</span>
+          <input id="admin-email-input" type="email" placeholder="admin@winbysudoku.com" value="admin@winbysudoku.com" autocomplete="email" required class="w-full min-h-tap-target px-gutter-md py-3 rounded-md bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+        </label>
+
+        <a id="send-code-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" href="../admin-login-enter-code-desktop/AdminLoginEnterCodeDesktop.html" class="w-full inline-flex items-center justify-center min-h-tap-target px-gutter-lg py-3 rounded-md bg-primary text-on-primary border-2 border-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Send code</span>
+        </a>
+      </form>
+
+      <!-- State 2: 6-Digit Code Entry (+ Error State) -->
+      <form id="code-step-form" class="hidden flex flex-col gap-gutter-md" onsubmit="return false;">
+        <p class="font-body text-body-md text-on-surface-variant text-center text-pretty" data-design-text-token="body-md">
+          Enter the 6-digit code we sent to <strong id="target-email-label" class="font-bold text-on-surface">admin@winbysudoku.com</strong> (placeholder)
+        </p>
+
+        <fieldset class="flex flex-col gap-gutter-sm">
+          <legend class="sr-only">6-digit admin verification code</legend>
+          <div class="grid grid-cols-6 gap-gutter-sm max-w-sm mx-auto w-full">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1" class="otp-box w-full h-14 text-center font-mono text-title-lg tabular-nums rounded-md bg-surface-container-lowest border-2 border-outline-variant text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 2" class="otp-box w-full h-14 text-center font-mono text-title-lg tabular-nums rounded-md bg-surface-container-lowest border-2 border-outline-variant text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 3" class="otp-box w-full h-14 text-center font-mono text-title-lg tabular-nums rounded-md bg-surface-container-lowest border-2 border-outline-variant text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 4" class="otp-box w-full h-14 text-center font-mono text-title-lg tabular-nums rounded-md bg-surface-container-lowest border-2 border-outline-variant text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 5" class="otp-box w-full h-14 text-center font-mono text-title-lg tabular-nums rounded-md bg-surface-container-lowest border-2 border-outline-variant text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 6" class="otp-box w-full h-14 text-center font-mono text-title-lg tabular-nums rounded-md bg-surface-container-lowest border-2 border-outline-variant text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </div>
+
+          <p id="code-error-msg" role="alert" class="hidden flex items-center justify-center gap-gutter-xs font-body text-body-md text-error pt-gutter-xs">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">error</span>
+            <span data-design-text-token="body-md">That code is not correct.</span>
+          </p>
+        </fieldset>
+
+        <button id="verify-signin-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center min-h-tap-target px-gutter-lg py-3 rounded-md bg-primary text-on-primary border-2 border-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Verify and sign in</span>
+        </button>
+
+        <div class="flex items-center justify-between pt-gutter-xs">
+          <button id="resend-code-btn" type="button" class="inline-flex items-center min-h-tap-target font-label text-label-lg text-primary hover:underline underline-offset-4">
+            <span data-design-text-token="label-lg">Resend code</span>
+          </button>
+
+          <button id="back-to-email-btn" type="button" class="inline-flex items-center min-h-tap-target font-body text-body-md text-on-surface-variant hover:text-primary hover:underline underline-offset-4">
+            <span data-design-text-token="body-md">Change email</span>
+          </button>
+        </div>
+
+        <p id="resend-status-msg" role="status" class="hidden text-center font-body text-body-md text-success" data-design-text-token="body-md">
+          A new 6-digit code was sent.
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <!-- Simple Admin Footer -->
+  <footer class="bg-surface-container-lowest border-t border-outline-variant mt-auto">
+    <div class="max-w-6xl mx-auto px-gutter-xl py-gutter-md">
+      <p class="font-body text-body-md text-outline" data-design-text-token="body-md">
+        Billionaire by Sudoku Admin
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const emailForm = document.getElementById('email-step-form');
+    const codeForm = document.getElementById('code-step-form');
+    const emailInput = document.getElementById('admin-email-input');
+    const targetEmailLabel = document.getElementById('target-email-label');
+    const boxes = Array.from(document.querySelectorAll('.otp-box'));
+    const errorMsg = document.getElementById('code-error-msg');
+    const resendBtn = document.getElementById('resend-code-btn');
+    const resendStatus = document.getElementById('resend-status-msg');
+    const backBtn = document.getElementById('back-to-email-btn');
+
+    if (emailForm && codeForm) {
+      emailForm.addEventListener('submit', () => {
+        if (emailInput && targetEmailLabel) {
+          targetEmailLabel.textContent = emailInput.value.trim() || 'admin@winbysudoku.com';
+        }
+        emailForm.classList.add('hidden');
+        codeForm.classList.remove('hidden');
+        if (boxes[0]) boxes[0].focus();
+      });
+    }
+
+    if (backBtn && emailForm && codeForm) {
+      backBtn.addEventListener('click', () => {
+        codeForm.classList.add('hidden');
+        emailForm.classList.remove('hidden');
+        if (errorMsg) errorMsg.classList.add('hidden');
+      });
+    }
+
+    boxes.forEach((box, index) => {
+      box.addEventListener('input', (e) => {
+        const val = e.target.value.replace(/\D/g, '');
+        e.target.value = val.slice(0, 1);
+        box.classList.remove('border-error', 'text-error');
+        box.classList.add('border-outline-variant', 'text-on-surface');
+        if (errorMsg) errorMsg.classList.add('hidden');
+        if (val && index < boxes.length - 1) {
+          boxes[index + 1].focus();
+        }
+      });
+      box.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !box.value && index > 0) {
+          boxes[index - 1].focus();
+        }
+      });
+    });
+
+    if (codeForm) {
+      codeForm.addEventListener('submit', () => {
+        const code = boxes.map((b) => b.value).join('');
+        if (code === '000000' || (code.length > 0 && code.length < 6)) {
+          boxes.forEach((b) => {
+            b.classList.remove('border-outline-variant', 'text-on-surface');
+            b.classList.add('border-error', 'text-error');
+          });
+          if (errorMsg) errorMsg.classList.remove('hidden');
+          return;
+        }
+      });
+    }
+
+    if (resendBtn && resendStatus) {
+      resendBtn.addEventListener('click', () => {
+        resendStatus.classList.remove('hidden');
+      });
+    }
+  </script>
+
+
+</body></html>

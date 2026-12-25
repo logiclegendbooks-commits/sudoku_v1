@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
@@ -29,7 +30,7 @@ export function safeNextPath(next: string | null | undefined, fallback = "/dashb
   return trimmed;
 }
 
-export async function getCurrentProfile(): Promise<UserProfile | null> {
+export const getCurrentProfile = cache(async (): Promise<UserProfile | null> => {
   try {
     const supabase = await createSupabaseServerClient();
     const {
@@ -63,4 +64,4 @@ export async function getCurrentProfile(): Promise<UserProfile | null> {
   } catch {
     return null;
   }
-}
+});

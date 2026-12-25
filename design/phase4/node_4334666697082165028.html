@@ -1,0 +1,516 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puzzle setup — Billionaire by Sudoku Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="875608d84e617c89===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#14244B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1F2F56',
+        'on-primary-container': '#EEF0FF',
+        'secondary': '#795900',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FEC647',
+        'on-secondary-container': '#261900',
+        'accent': '#F6BE39',
+        'on-accent': '#14244B',
+        'gold': '#795900',
+        'on-gold': '#FFFFFF',
+        'gold-container': '#FFDFA0',
+        'on-gold-container': '#261A00',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFCA',
+        'on-success-container': '#00210A',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'background': '#FCF9F3',
+        'on-background': '#081940',
+        'surface': '#FCF9F3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F6F3ED',
+        'surface-container': '#F0EEE8',
+        'surface-container-high': '#EBE8E2',
+        'on-surface': '#081940',
+        'on-surface-variant': '#37456E',
+        'outline': '#5F5E5A',
+        'outline-variant': '#D5D1C8',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-lg': '64px',
+        'tap-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&amp;family=PT+Sans:wght@400;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Shared Admin Header -->
+  <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <a href="../admin-dashboard-desktop/AdminDashboardDesktop.html" class="flex items-center gap-gutter-sm min-h-tap-target rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="w-9 h-9 rounded-sm bg-primary text-accent flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">grid_on</span>
+          </span>
+          <span class="font-headline text-title-md text-primary whitespace-nowrap" data-design-text-token="title-md">Billionaire <span class="font-body font-normal text-on-surface-variant">by Sudoku</span></span>
+        </a>
+        <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-gold-container text-on-gold-container font-label text-label-md font-bold" data-design-text-token="label-md">Admin</span>
+      </div>
+
+      <nav aria-label="Admin navigation" class="flex items-center gap-gutter-xs">
+        <a href="../admin-dashboard-desktop/AdminDashboardDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-md rounded-sm font-body text-body-md text-on-surface-variant hover:text-primary hover:bg-surface-container-low whitespace-nowrap transition-colors duration-state-change" data-design-text-token="body-md">Overview</a>
+        <a href="../admin-proof-review-desktop/AdminProofReviewDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-md rounded-sm font-body text-body-md text-on-surface-variant hover:text-primary hover:bg-surface-container-low whitespace-nowrap transition-colors duration-state-change" data-design-text-token="body-md">Proof review</a>
+        <a href="../admin-puzzle-setup-desktop/AdminPuzzleSetupDesktop.html" aria-current="page" class="inline-flex items-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Puzzles</a>
+        <a href="../admin-submissions-desktop/AdminSubmissionsDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-md rounded-sm font-body text-body-md text-on-surface-variant hover:text-primary hover:bg-surface-container-low whitespace-nowrap transition-colors duration-state-change" data-design-text-token="body-md">Submissions</a>
+        <a href="../admin-results-desktop/AdminResultsDesktop.html" class="inline-flex items-center min-h-tap-target px-gutter-md rounded-sm font-body text-body-md text-on-surface-variant hover:text-primary hover:bg-surface-container-low whitespace-nowrap transition-colors duration-state-change" data-design-text-token="body-md">Results</a>
+      </nav>
+
+      <div class="flex items-center shrink-0">
+        <a href="../admin-login-desktop/AdminLoginDesktop.html" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest font-label text-label-lg text-on-surface hover:bg-surface-container-low whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-lg">Log out</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-7xl mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-md">
+
+    <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+      <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Puzzle setup</h1>
+    </div>
+
+    <!-- Gold Warning Card + Contest Dates Card -->
+    <section class="grid grid-cols-12 gap-gutter-md items-stretch">
+      <article class="col-span-7 bg-gold-container/40 border-2 border-accent rounded-md p-gutter-md flex items-center gap-gutter-md">
+        <span class="w-10 h-10 rounded-full bg-accent text-on-accent flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility_off</span>
+        </span>
+        <p class="font-label text-label-lg text-on-gold-container text-pretty" data-design-text-token="label-lg">
+          Official solutions stay hidden from players until you publish them in Results.
+        </p>
+      </article>
+
+      <article class="col-span-5 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-gutter-md">
+        <div id="dates-display" class="flex flex-col gap-gutter-xs">
+          <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+            <span class="font-label text-label-lg text-on-surface">Contest closes:</span>
+            <span id="contest-close-text">June 1, 2027</span>
+          </p>
+          <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+            <span class="font-label text-label-lg text-on-surface">Results date:</span>
+            <span id="results-date-text">[RESULTS DATE]</span>
+          </p>
+        </div>
+
+        <form id="dates-edit-form" class="hidden flex-1 flex flex-col gap-gutter-xs" onsubmit="return false;">
+          <div class="grid grid-cols-2 gap-gutter-xs">
+            <input id="contest-close-input" type="text" value="June 1, 2027" aria-label="Contest closes date" class="w-full min-h-tap-target px-gutter-sm py-1 rounded-sm bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            <input id="results-date-input" type="text" value="[RESULTS DATE]" aria-label="Results date" class="w-full min-h-tap-target px-gutter-sm py-1 rounded-sm bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <button id="save-dates-btn" type="submit" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container">Save dates</button>
+            <button id="cancel-dates-btn" type="button" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-outline-variant bg-surface-container-lowest font-label text-label-lg text-on-surface hover:bg-surface-container-low">Cancel</button>
+          </div>
+        </form>
+
+        <button id="edit-dates-btn" type="button" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm border border-primary text-primary bg-surface-container-lowest font-label text-label-lg hover:bg-surface-container-low whitespace-nowrap shrink-0" data-design-text-token="label-lg">Edit dates</button>
+      </article>
+    </section>
+
+    <!-- Top Bar: Progress Line, Search Box, Import Solutions -->
+    <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-success-container text-on-success-container font-label text-label-lg font-bold tabular-nums" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+          Official solutions entered: 100 of 100
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <label class="relative flex items-center w-64">
+          <span class="sr-only">Go to puzzle number</span>
+          <span class="material-symbols-outlined text-title-md text-outline absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+          <input id="puzzle-jump-input" type="number" min="1" max="100" placeholder="Go to puzzle number" class="w-full min-h-tap-target pl-10 pr-gutter-md py-2 rounded-sm bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+        </label>
+
+        <button id="import-solutions-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-tap-target px-gutter-md py-2 rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container whitespace-nowrap transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+          <span data-design-text-token="label-lg">Import solutions</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Confirmation Message Banner -->
+    <div id="setup-toast" role="status" aria-live="polite" class="hidden bg-success-container border border-success rounded-md px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm text-on-success-container">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+        <span id="setup-toast-text" class="font-label text-label-lg" data-design-text-token="label-lg">Solutions imported. 100 of 100 official solutions are up to date.</span>
+      </div>
+      <button id="dismiss-toast-btn" type="button" aria-label="Dismiss message" class="inline-flex items-center justify-center min-h-tap-target min-w-tap-target text-on-success-container hover:opacity-75">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <!-- Split List + Edit Side Panel -->
+    <div class="grid grid-cols-12 gap-gutter-md items-start">
+
+      <!-- Left: All 100 Puzzles List -->
+      <section id="puzzles-table-container" class="col-span-7 bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-container-low border-b border-outline-variant">
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md font-bold text-on-surface" data-design-text-token="label-md">Puzzle</th>
+                <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-md font-bold text-on-surface" data-design-text-token="label-md">Grid</th>
+                <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-md font-bold text-on-surface" data-design-text-token="label-md">Puzzle set</th>
+                <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-md font-bold text-on-surface" data-design-text-token="label-md">Official solution</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md font-bold text-on-surface text-right" data-design-text-token="label-md">Action</th>
+              </tr>
+            </thead>
+            <tbody id="puzzle-setup-tbody" class="divide-y divide-outline-variant">
+              <!-- Populated with all 100 puzzles -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Right: Edit Puzzle & Solution Side Panel -->
+      <aside id="puzzle-edit-panel" aria-label="Edit puzzle and official solution" class="col-span-5 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md sticky top-20">
+        <div class="flex items-start justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+          <div>
+            <h2 id="panel-puzzle-title" class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Puzzle #1</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Puzzle set: Ready • Official solution: Entered</p>
+          </div>
+          <button id="close-edit-panel-btn" type="button" aria-label="Close edit panel" class="inline-flex items-center justify-center min-h-tap-target min-w-tap-target rounded-sm text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Puzzle Grid (Read-only) -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md font-bold text-on-surface" data-design-text-token="label-md">Puzzle grid (givens)</span>
+          <div id="readonly-puzzle-grid" class="grid grid-cols-9 border-2 border-primary bg-surface-container-lowest w-fit"></div>
+        </div>
+
+        <!-- Editable 9x9 Official Solution Grid -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md font-bold text-on-surface" data-design-text-token="label-md">Official solution (editable 9 by 9 grid)</span>
+          <div id="editable-solution-grid" class="grid grid-cols-9 border-2 border-primary bg-surface-container-lowest w-fit"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+          <button id="save-solution-btn" type="button" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md py-2.5 rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Save</span>
+          </button>
+
+          <button id="cancel-solution-btn" type="button" class="inline-flex items-center justify-center min-h-tap-target px-gutter-md py-2.5 rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Cancel</span>
+          </button>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Simple Admin Footer -->
+  <footer class="bg-surface-container-lowest border-t border-outline-variant mt-auto">
+    <div class="max-w-6xl mx-auto px-gutter-xl py-gutter-md">
+      <p class="font-body text-body-md text-outline" data-design-text-token="body-md">
+        Billionaire by Sudoku Admin
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const tbody = document.getElementById('puzzle-setup-tbody');
+    const tableContainer = document.getElementById('puzzles-table-container');
+    const editPanel = document.getElementById('puzzle-edit-panel');
+    const panelTitle = document.getElementById('panel-puzzle-title');
+    const readonlyGrid = document.getElementById('readonly-puzzle-grid');
+    const editableGrid = document.getElementById('editable-solution-grid');
+    const jumpInput = document.getElementById('puzzle-jump-input');
+    const importBtn = document.getElementById('import-solutions-btn');
+    const toast = document.getElementById('setup-toast');
+    const toastText = document.getElementById('setup-toast-text');
+    const dismissToastBtn = document.getElementById('dismiss-toast-btn');
+    const saveSolutionBtn = document.getElementById('save-solution-btn');
+    const cancelSolutionBtn = document.getElementById('cancel-solution-btn');
+    const closeEditPanelBtn = document.getElementById('close-edit-panel-btn');
+
+    const editDatesBtn = document.getElementById('edit-dates-btn');
+    const datesDisplay = document.getElementById('dates-display');
+    const datesEditForm = document.getElementById('dates-edit-form');
+    const cancelDatesBtn = document.getElementById('cancel-dates-btn');
+    const contestCloseInput = document.getElementById('contest-close-input');
+    const resultsDateInput = document.getElementById('results-date-input');
+    const contestCloseText = document.getElementById('contest-close-text');
+    const resultsDateText = document.getElementById('results-date-text');
+
+    let selectedPuzzle = 1;
+
+    const baseSolution = [
+      [5,3,4,6,7,8,9,1,2],
+      [6,7,2,1,9,5,3,4,8],
+      [1,9,8,3,4,2,5,6,7],
+      [8,5,9,7,6,1,4,2,3],
+      [4,2,6,8,5,3,7,9,1],
+      [7,1,3,9,2,4,8,5,6],
+      [9,6,1,5,3,7,2,8,4],
+      [2,8,7,4,1,9,6,3,5],
+      [3,4,5,2,8,6,1,7,9]
+    ];
+
+    const baseGivens = [
+      [5,3,0,0,7,0,0,0,0],
+      [6,0,0,1,9,5,0,0,0],
+      [0,9,8,0,0,0,0,6,0],
+      [8,0,0,0,6,0,0,0,3],
+      [4,0,0,8,0,3,0,0,1],
+      [7,0,0,0,2,0,0,0,6],
+      [0,6,0,0,0,0,2,8,0],
+      [0,0,0,4,1,9,0,0,5],
+      [0,0,0,0,8,0,0,7,9]
+    ];
+
+    function showToast(msg) {
+      if (toastText) toastText.textContent = msg;
+      if (toast) toast.classList.remove('hidden');
+    }
+
+    function renderGridPanels(puzzleNum) {
+      if (!readonlyGrid || !editableGrid) return;
+      readonlyGrid.innerHTML = '';
+      editableGrid.innerHTML = '';
+      const shift = (puzzleNum - 1) % 9;
+
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          const borderRight = (c === 2 || c === 5) ? 'border-r-2 border-r-primary' : (c < 8 ? 'border-r border-r-outline-variant' : '');
+          const borderBottom = (r === 2 || r === 5) ? 'border-b-2 border-b-primary' : (r < 8 ? 'border-b border-b-outline-variant' : '');
+
+          const valGiven = baseGivens[r][c] ? ((baseGivens[r][c] + shift - 1) % 9) + 1 : '';
+          const cellReadonly = document.createElement('div');
+          cellReadonly.className = `w-8 h-8 flex items-center justify-center font-mono text-body-md tabular-nums ${borderRight} ${borderBottom} ${valGiven ? 'bg-surface-container-low font-bold text-on-surface' : 'bg-surface-container-lowest text-outline'}`;
+          cellReadonly.textContent = valGiven ? String(valGiven) : '';
+          readonlyGrid.appendChild(cellReadonly);
+
+          const valSol = ((baseSolution[r][c] + shift - 1) % 9) + 1;
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.maxLength = 1;
+          input.value = String(valSol);
+          input.setAttribute('aria-label', `Row ${r + 1} column ${c + 1}`);
+          input.className = `w-8 h-8 p-0 text-center font-mono text-body-md tabular-nums border-0 ${borderRight} ${borderBottom} ${valGiven ? 'bg-surface-container-low font-bold text-primary' : 'bg-surface-container-lowest text-success font-bold'} focus:ring-2 focus:ring-primary focus:z-10 focus:outline-none`;
+          editableGrid.appendChild(input);
+        }
+      }
+    }
+
+    function buildPuzzleRows() {
+      if (!tbody) return;
+      const frag = document.createDocumentFragment();
+      for (let i = 1; i <= 100; i++) {
+        const tr = document.createElement('tr');
+        tr.setAttribute('data-puzzle-num', String(i));
+        tr.className = i === selectedPuzzle ? 'puzzle-row bg-gold-container/20' : 'puzzle-row hover:bg-surface-container-low';
+        tr.innerHTML = `
+          <td class="px-gutter-md py-gutter-sm font-label text-label-lg text-on-surface tabular-nums">Puzzle #${i}</td>
+          <td class="px-gutter-sm py-gutter-sm">
+            <div class="w-9 h-9 grid grid-cols-3 border border-primary bg-surface-container-lowest rounded-sm overflow-hidden" aria-hidden="true">
+              <span class="border-r border-b border-outline-variant bg-surface-container-low"></span>
+              <span class="border-r border-b border-outline-variant"></span>
+              <span class="border-b border-outline-variant bg-surface-container-low"></span>
+              <span class="border-r border-b border-outline-variant"></span>
+              <span class="border-r border-b border-outline-variant bg-surface-container-low"></span>
+              <span class="border-b border-outline-variant"></span>
+              <span class="border-r border-outline-variant bg-surface-container-low"></span>
+              <span class="border-r border-outline-variant"></span>
+              <span class="bg-surface-container-low"></span>
+            </div>
+          </td>
+          <td class="px-gutter-sm py-gutter-sm">
+            <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md font-bold">Ready</span>
+          </td>
+          <td class="px-gutter-sm py-gutter-sm">
+            <span class="solution-badge inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-surface-container text-on-surface font-label text-label-md font-bold">Entered</span>
+          </td>
+          <td class="px-gutter-md py-gutter-sm text-right">
+            <button type="button" class="edit-puzzle-btn inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm ${i === selectedPuzzle ? 'bg-primary text-on-primary' : 'border border-primary text-primary bg-surface-container-lowest hover:bg-surface-container-low'} font-label text-label-lg">Edit</button>
+          </td>
+        `;
+        frag.appendChild(tr);
+      }
+      tbody.appendChild(frag);
+    }
+
+    function openEditPanel(puzzleNum) {
+      selectedPuzzle = puzzleNum;
+      const rows = Array.from(document.querySelectorAll('.puzzle-row'));
+      rows.forEach((r) => {
+        const num = Number(r.getAttribute('data-puzzle-num'));
+        const isSel = num === puzzleNum;
+        r.className = isSel ? 'puzzle-row bg-gold-container/20' : 'puzzle-row hover:bg-surface-container-low';
+        const btn = r.querySelector('.edit-puzzle-btn');
+        if (btn) {
+          btn.className = `edit-puzzle-btn inline-flex items-center justify-center min-h-tap-target px-gutter-md rounded-sm ${isSel ? 'bg-primary text-on-primary' : 'border border-primary text-primary bg-surface-container-lowest hover:bg-surface-container-low'} font-label text-label-lg`;
+        }
+      });
+      if (panelTitle) panelTitle.textContent = `Puzzle #${puzzleNum}`;
+      renderGridPanels(puzzleNum);
+      if (editPanel && tableContainer) {
+        editPanel.classList.remove('hidden');
+        tableContainer.classList.remove('col-span-12');
+        tableContainer.classList.add('col-span-7');
+      }
+    }
+
+    function closeEditPanel() {
+      if (editPanel && tableContainer) {
+        editPanel.classList.add('hidden');
+        tableContainer.classList.remove('col-span-7');
+        tableContainer.classList.add('col-span-12');
+      }
+    }
+
+    buildPuzzleRows();
+    renderGridPanels(selectedPuzzle);
+
+    if (tbody) {
+      tbody.addEventListener('click', (e) => {
+        const btn = e.target.closest('.edit-puzzle-btn');
+        if (!btn) return;
+        const row = btn.closest('.puzzle-row');
+        if (!row) return;
+        openEditPanel(Number(row.getAttribute('data-puzzle-num')));
+      });
+    }
+
+    if (jumpInput) {
+      jumpInput.addEventListener('input', () => {
+        const val = Number(jumpInput.value);
+        const rows = Array.from(document.querySelectorAll('.puzzle-row'));
+        if (!jumpInput.value) {
+          rows.forEach((r) => r.classList.remove('hidden'));
+          return;
+        }
+        rows.forEach((r) => {
+          const num = Number(r.getAttribute('data-puzzle-num'));
+          r.classList.toggle('hidden', num !== val);
+        });
+        if (val >= 1 && val <= 100) {
+          openEditPanel(val);
+        }
+      });
+    }
+
+    if (importBtn) {
+      importBtn.addEventListener('click', () => {
+        showToast('Solutions imported. 100 of 100 official solutions are up to date.');
+      });
+    }
+
+    if (dismissToastBtn && toast) {
+      dismissToastBtn.addEventListener('click', () => toast.classList.add('hidden'));
+    }
+
+    if (saveSolutionBtn) {
+      saveSolutionBtn.addEventListener('click', () => {
+        showToast(`Official solution for Puzzle #${selectedPuzzle} saved.`);
+      });
+    }
+
+    if (cancelSolutionBtn) cancelSolutionBtn.addEventListener('click', closeEditPanel);
+    if (closeEditPanelBtn) closeEditPanelBtn.addEventListener('click', closeEditPanel);
+
+    if (editDatesBtn && datesDisplay && datesEditForm) {
+      editDatesBtn.addEventListener('click', () => {
+        datesDisplay.classList.add('hidden');
+        editDatesBtn.classList.add('hidden');
+        datesEditForm.classList.remove('hidden');
+      });
+    }
+    if (cancelDatesBtn && datesDisplay && datesEditForm && editDatesBtn) {
+      cancelDatesBtn.addEventListener('click', () => {
+        datesEditForm.classList.add('hidden');
+        datesDisplay.classList.remove('hidden');
+        editDatesBtn.classList.remove('hidden');
+      });
+    }
+    if (datesEditForm) {
+      datesEditForm.addEventListener('submit', () => {
+        if (contestCloseText && contestCloseInput) contestCloseText.textContent = contestCloseInput.value;
+        if (resultsDateText && resultsDateInput) resultsDateText.textContent = resultsDateInput.value;
+        datesEditForm.classList.add('hidden');
+        datesDisplay.classList.remove('hidden');
+        editDatesBtn.classList.remove('hidden');
+        showToast('Contest dates updated.');
+      });
+    }
+  </script>
+
+
+</body></html>

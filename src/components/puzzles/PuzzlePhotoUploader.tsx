@@ -18,8 +18,29 @@ export function PuzzlePhotoUploader({
   const [replacing, setReplacing] = useState(false);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState<number>(0);
+  const [uploadStage, setUploadStage] = useState<string>("");
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
+
+  function putFileWithProgress(signedUrl: string, file: File): Promise<void> {
+    return new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open("PUT", signedUrl, true);
+      xhr.setRequestHeader("Content-Type", file.type || "application/octet-stream");
+      xhr.upload.onprogress = (evt) => {
+        if (evt.lengthComputable && evt.total > 0) {
+          setUploadProgress(Math.round((evt.loaded / evt.total) * 100));
+        }
+      };
+      xhr.onload = () => {
+        if (xhr.status >= 200 && xhr.status < 300) resolve();
+        else reject(new Error("Could not upload photo to storage. Please try again."));
+      };
+      xhr.onerror = () => reject(new Error("Network error while uploading photo."));
+      xhr.send(file);
+    });
+  }
 
   async function handleUpload(e: React.FormEvent) {
     e.preventDefault();
@@ -32,6 +53,8 @@ export function PuzzlePhotoUploader({
     }
 
     setUploading(true);
+    setUploadProgress(0);
+    setUploadStage("Preparing upload...");
     try {
       // Step 1: Request a one-time signed upload URL from the server
       const urlRes = await fetch(`/api/puzzles/${puzzleNumber}/photo/upload-url`, {
@@ -50,24 +73,17 @@ export function PuzzlePhotoUploader({
       if (!urlRes.ok || !urlData.signedUrl || !urlData.path) {
         setError(urlData.error || "Could not prepare photo upload. Please check file type and size.");
         setUploading(false);
+        setUploadStage("");
         return;
       }
 
-      // Step 2: Upload directly to private Supabase Storage
-      const putRes = await fetch(urlData.signedUrl, {
-        method: "PUT",
-        headers: {
-          "Content-Type": selectedFile.type || "application/octet-stream",
-        },
-        body: selectedFile,
-      });
-      if (!putRes.ok) {
-        setError("Could not upload photo to storage. Please try again.");
-        setUploading(false);
-        return;
-      }
+      // Step 2: Upload directly to private Supabase Storage with progress
+      setUploadStage("Uploading photo...");
+      await putFileWithProgress(urlData.signedUrl, selectedFile);
 
       // Step 3: Ask the server to verify stored bytes (magic bytes + size) and save DB row
+      setUploadProgress(100);
+      setUploadStage("Verifying photo...");
       const res = await fetch(`/api/puzzles/${puzzleNumber}/photo`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -84,6 +100,7 @@ export function PuzzlePhotoUploader({
       if (!res.ok) {
         setError(data.error || "Could not upload photo. Please try again.");
         setUploading(false);
+        setUploadStage("");
         return;
       }
 
@@ -95,10 +112,11 @@ export function PuzzlePhotoUploader({
       setSuccessMsg(
         `Your finished page for Puzzle ${puzzleNumber} of 100 is saved with your submission.`
       );
-    } catch {
-      setError("Network error while uploading. Please try again.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Network error while uploading. Please try again.");
     } finally {
       setUploading(false);
+      setUploadStage("");
     }
   }
 
@@ -225,9 +243,31 @@ export function PuzzlePhotoUploader({
         <input
           type="file"
           accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+          disabled={uploading}
           onChange={(e) => setSelectedFile(e.target.files?.[0] ?? null)}
-          className="block w-full text-sm text-on-surface-variant file:mr-4 file:py-2.5 file:px-4 file:rounded-md file:border file:border-primary file:text-sm file:font-bold file:bg-surface-container-lowest file:text-primary hover:file:bg-surface-container-low cursor-pointer"
+          className="block w-full text-sm text-on-surface-variant file:mr-4 file:py-2.5 file:px-4 file:rounded-md file:border file:border-primary file:text-sm file:font-bold file:bg-surface-container-lowest file:text-primary hover:file:bg-surface-container-low cursor-pointer disabled:opacity-60"
         />
+
+        {uploading && (
+          <div className="flex flex-col gap-1" role="status">
+            <div className="flex items-center justify-between text-xs font-mono text-on-surface-variant">
+              <span>{uploadStage || "Uploading..."}</span>
+              <span>{uploadProgress}%</span>
+            </div>
+            <div
+              className="w-full h-2 rounded-full bg-surface-container overflow-hidden"
+              role="progressbar"
+              aria-valuenow={uploadProgress}
+              aria-valuemin={0}
+              aria-valuemax={100}
+            >
+              <div
+                className="h-full bg-primary rounded-full transition-all duration-150"
+                style={{ width: `${uploadProgress}%` }}
+              />
+            </div>
+          </div>
+        )}
 
         <div className="flex flex-wrap items-center gap-gutter-sm">
           <button

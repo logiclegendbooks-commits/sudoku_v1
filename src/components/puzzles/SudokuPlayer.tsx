@@ -610,25 +610,42 @@ export function SudokuPlayer({
                   </span>
                 </button>
 
-                <p className="flex items-center gap-gutter-xs font-body text-body-md">
+                <div className="flex flex-col gap-1.5 font-body text-body-md">
+                  <div className="flex items-center gap-gutter-xs">
+                    {saveState === "saving" && (
+                      <>
+                        <span
+                          className="w-3.5 h-3.5 rounded-full border-2 border-primary border-t-transparent animate-spin shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span className="text-on-surface-variant">Saving progress...</span>
+                      </>
+                    )}
+                    {saveState === "saved" && (
+                      <>
+                        <span className="material-symbols-outlined text-success text-body-lg shrink-0" aria-hidden="true">
+                          cloud_done
+                        </span>
+                        <span className="text-success">Progress saved</span>
+                      </>
+                    )}
+                    {saveState === "error" && (
+                      <span className="text-error">{saveError || "Save failed"}</span>
+                    )}
+                    {saveState === "idle" && (
+                      <span className="text-outline">Changes autosave automatically.</span>
+                    )}
+                  </div>
                   {saveState === "saving" && (
-                    <span className="text-on-surface-variant">Saving progress...</span>
+                    <div
+                      className="w-full h-1 rounded-full bg-surface-container overflow-hidden"
+                      role="progressbar"
+                      aria-label="Saving puzzle progress"
+                    >
+                      <div className="h-full w-2/3 bg-primary rounded-full animate-pulse" />
+                    </div>
                   )}
-                  {saveState === "saved" && (
-                    <>
-                      <span className="material-symbols-outlined text-success text-body-lg shrink-0" aria-hidden="true">
-                        cloud_done
-                      </span>
-                      <span className="text-success">Progress saved</span>
-                    </>
-                  )}
-                  {saveState === "error" && (
-                    <span className="text-error">{saveError || "Save failed"}</span>
-                  )}
-                  {saveState === "idle" && (
-                    <span className="text-outline">Changes autosave automatically.</span>
-                  )}
-                </p>
+                </div>
               </div>
             </div>
           </section>

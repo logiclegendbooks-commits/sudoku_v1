@@ -62,6 +62,16 @@ export async function getPlayerPuzzleSummaries(userId: string): Promise<PuzzleSu
   return summaries;
 }
 
+export async function getPlayerSubmittedCount(userId: string): Promise<number> {
+  const admin = createSupabaseAdminClient();
+  const { count } = await admin
+    .from("submissions")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", userId)
+    .eq("status", "submitted");
+  return count ?? 0;
+}
+
 export async function getPlayerPuzzleDetail(userId: string, puzzleNumber: number) {
   const admin = createSupabaseAdminClient();
 

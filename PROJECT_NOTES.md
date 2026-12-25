@@ -22,6 +22,7 @@ See `.env.example`:
 - `RESEND_API_KEY`, `RESEND_FROM_EMAIL`
 - `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`
 - `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`
+- `ADMIN_PATH`, `ADMIN_EMAILS`, `ADMIN_SESSION_SECRET` (Phase 4)
 
 ## Database Tables
 Phase 1 (`supabase/migrations/20261219000001_phase1_auth_and_accounts.sql`):
@@ -41,6 +42,13 @@ Phase 3 (run in order in Supabase SQL Editor):
 2. `supabase/migrations/20261222000002_phase3_purchase_proofs.sql` — `public.purchase_proofs` (order ID, normalized ID, duplicate flag, screenshot & book photo paths, rejection details).
 3. `supabase/migrations/20261222000003_phase3_puzzle_photos.sql` — `public.puzzle_photos` (FK to `public.puzzles(puzzle_number)`).
 4. `supabase/migrations/20261222000004_phase3_storage_buckets.sql` — private `purchase-proofs` and `puzzle-photos` buckets with zero `anon`/`authenticated` policies.
+
+Phase 4 (run in order in Supabase SQL Editor):
+1. `supabase/migrations/20261226000001_phase4_admin_auth.sql` — `public.admin_login_codes`, `public.admin_sessions` (`service_role` only).
+2. `supabase/migrations/20261226000002_phase4_audit_log.sql` — append-only `public.admin_audit_log` (trigger blocks UPDATE/DELETE).
+3. `supabase/migrations/20261226000003_phase4_results_engine.sql` — `public.result_runs`, `public.result_winners` (`service_role` only).
+4. `supabase/migrations/20261226000004_phase4_site_settings_flags.sql` — ensures `results_declared` and date flags in `public.site_settings`.
+5. `supabase/migrations/20261226000005_phase4_perf_indexes.sql` — performance indexes for `submissions`, `puzzle_photos`, `purchase_proofs`, `admin_audit_log`, `result_winners`, and active `admin_sessions`.
 
 ## What Is Done
 - **Landing Page Final Version 1** (`/`): Exact Stitch layout, reusable `PublicHeader`, `SiteFooter`, server-synced `CountdownWidget` (`/api/time`).
@@ -69,7 +77,16 @@ Phase 3 (run in order in Supabase SQL Editor):
   - Dashboard shows all 4 proof statuses (`not_uploaded`, `pending`, `approved`, `rejected`) with country-specific Amazon links.
   - `.env.example` cleaned of real values.
 
+- **Phase 4: Admin Area (Desktop Only)**:
+  - Stitch designs fetched into `design/phase4/` (12 screens).
+  - Separate hard-to-guess URL `/admin-portal/<ADMIN_PATH>/*` (returns `404` on `/admin` or wrong segment), `X-Robots-Tag: noindex, nofollow, noarchive` headers, zero countdown widget.
+  - Email + 6-digit code login (`ADMIN_EMAILS` allow-list, generic error messages, 10-min expiry, max 5 attempts, rate-limited, server-side `HttpOnly` `SameSite=Strict` session cookie).
+  - Removed temporary `/api/dev/proof-review` endpoint.
+  - Pages & APIs: Dashboard, Proof review (with duplicate order ID flag & short-lived signed URLs), Puzzle setup (visual 9x9 Sudoku grid editor with Puzzle grid/Official solution modes, locked givens, arrow-key navigation, live duplicate/clue checks, 81-char paste/copy, 1–100 status chips, Save/Prev/Next, dates, strong confirmation warning on already-submitted puzzles, lock after `results_declared`, short-hash-only audit logging, plus batched CSV/JSON dry-run import), Submissions (search, filters, per-player modal, CSV export), Results (check solutions, match engine, verify winner side-by-side, irreversible typed-confirmation declare locking photos, `"Contact winner"` `mailto:` button after declare), and read-only Audit log.
+  - Performance pass: React `cache()` for `getCurrentProfile`/`getCurrentAdmin`/`getResultsDeclared`; middleware skips remote `getUser()` on `/api/*`, public pages, and cookieless requests; parallelized puzzle save/submit/import DB calls; batched Storage `createSignedUrls`; head-count query on `/puzzles/[number]`; lazy-loaded Supabase browser client in `GoogleAuthButton`; `next/image` optimization on landing book cover; route `loading.tsx` skeletons; XHR upload progress bars and autosave spinner.
+  - No Supabase or Vercel region is pinned in code (Vercel defaults to `iad1`; align Vercel function region with the Supabase project region in production).
+  - No emails sent and no player Results page yet.
+
 ## Left To Build
-- **Phase 4**: Admin area (separate URL, email + 6-digit code login, proof review UI, puzzle setup, submissions export, audit log).
-- **Phase 5**: Countdown widget full integration across signed-in/public views, transactional emails (proof approved/rejected, contact form), static/legal pages.
-- **Phase 6**: Results declaration, matching engine, player Results page, prize verification.
+- **Phase 5**: Countdown widget across remaining views, transactional emails (proof approved/rejected, contact form), static/legal pages.
+- **Phase 6**: Player Results page, results-declared emails, final launch polish.

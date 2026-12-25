@@ -12,7 +12,10 @@ type LimitAction =
   | "proofUpload"
   | "puzzlePhotoUpload"
   | "settingsUpdate"
-  | "deleteAccount";
+  | "deleteAccount"
+  | "adminRequestCode"
+  | "adminVerifyCode"
+  | "adminAction";
 
 const ACTION_CONFIG: Record<LimitAction, { requests: number; windowMs: number; windowLabel: `${number} s` | `${number} m` }> = {
   signup: { requests: 5, windowMs: 15 * 60 * 1000, windowLabel: "15 m" },
@@ -25,6 +28,9 @@ const ACTION_CONFIG: Record<LimitAction, { requests: number; windowMs: number; w
   puzzlePhotoUpload: { requests: 30, windowMs: 15 * 60 * 1000, windowLabel: "15 m" },
   settingsUpdate: { requests: 20, windowMs: 15 * 60 * 1000, windowLabel: "15 m" },
   deleteAccount: { requests: 3, windowMs: 15 * 60 * 1000, windowLabel: "15 m" },
+  adminRequestCode: { requests: 5, windowMs: 15 * 60 * 1000, windowLabel: "15 m" },
+  adminVerifyCode: { requests: 10, windowMs: 15 * 60 * 1000, windowLabel: "15 m" },
+  adminAction: { requests: 120, windowMs: 15 * 60 * 1000, windowLabel: "15 m" },
 };
 
 const redisUrl = process.env.UPSTASH_REDIS_REST_URL;

@@ -3,7 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { getCurrentProfile } from "@/lib/auth/session";
 import {
   getPlayerPuzzleDetail,
-  getPlayerPuzzleSummaries,
+  getPlayerSubmittedCount,
 } from "@/lib/puzzles/queries";
 import { getPlayerPuzzlePhoto } from "@/lib/proof/queries";
 import { getResultsDeclared } from "@/lib/settings/site-flags";
@@ -31,15 +31,14 @@ export default async function PuzzleDetailPage({
   }
 
   const isBookOwner = profile.role === "book_owner";
-  const [detail, summaries, initialPhoto, resultsDeclared] = await Promise.all([
+  const [detail, submittedCount, initialPhoto, resultsDeclared] = await Promise.all([
     getPlayerPuzzleDetail(profile.id, puzzleNumber),
-    getPlayerPuzzleSummaries(profile.id),
+    getPlayerSubmittedCount(profile.id),
     isBookOwner ? getPlayerPuzzlePhoto(profile.id, puzzleNumber) : Promise.resolve(null),
     getResultsDeclared(),
   ]);
 
   const displayName = profile.full_name || profile.email.split("@")[0] || "Player";
-  const submittedCount = summaries.filter((s) => s.status === "submitted").length;
   const amazonUrl = getAmazonUrl(profile.country_code);
 
   if (!detail) {
